@@ -21,6 +21,13 @@ jobs:
       - run: node tools/code-map.cjs --check
       - run: node tools/build-locales.cjs --check
       - run: npx --prefix tests playwright install --with-deps chromium
+      - name: Render Qirsh UI and capture screenshots
+        run: node tests/qirsh-visual.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qirsh-visual-evidence
+          path: tests/visual-results/
       - run: node tests/regression.cjs
       - run: node tests/full-audit.cjs
       - run: node tests/journeys.cjs
