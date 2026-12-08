@@ -1,7 +1,7 @@
 /* ===== Google Drive (Android): link a Google account once ===== */
 const DRIVE_ERR={cancel:'اتلغى الربط',config:'ربط Google Drive لسه مش متجهّز من ناحية المطوّر (Google Cloud)',api:'Google Drive API مش متفعّل في مشروع المطوّر',
   gms:'الموبايل ده مفيهوش خدمات Google Play، فمش هينفع يربط Drive',auth:'جوجل محتاج توافق تاني: دوس «نسخة دلوقتي»',
-  net:'مفيش اتصال بالنت',full:'مساحة Google Drive بتاعتك اتملت',gone:'فولدر Maleem مش موجود',http:'حصلت مشكلة في Google Drive',other:'حصلت مشكلة في Google Drive'};
+  net:'مفيش اتصال بالنت',full:'مساحة Google Drive بتاعتك اتملت',gone:'فولدر Qirsh-Lira مش موجود',http:'حصلت مشكلة في Google Drive',other:'حصلت مشكلة في Google Drive'};
 const driveErrMsg=c=>DRIVE_ERR[c]||DRIVE_ERR.other;
 const driveCbs={}; let driveBusy=false;
 window.__driveRes=(id,json)=>{const f=driveCbs[id]; delete driveCbs[id]; let r={ok:false,err:'other'}; try{r=JSON.parse(json)}catch(e){} if(f) f(r)};
@@ -29,7 +29,7 @@ function paintDrive(){
   $('#driveOff').hidden=linked; $('#driveOn').hidden=!linked; $('#bkToWrap').hidden=!linked;
   $('#backupBtnTxt').textContent='نسخة دلوقتي';
   $('#backupHint').textContent=linked
-    ?'نسخك بتترفع على Google Drive بتاعك في فولدر «Maleem». قرش وليرة بيشوف الملفات اللي هو عملها بس، وبنحتفظ بآخر 7 نسخ.'
+    ?'نسخك بتترفع على Google Drive بتاعك في فولدر «Qirsh-Lira». قرش وليرة بيشوف الملفات اللي هو عملها بس، وبنحتفظ بآخر 7 نسخ.'
     :'اربط حساب جوجل، ونسخك هتترفع على Google Drive لوحدها كل فترة تختارها. قرش وليرة بيشوف الملفات اللي هو عملها بس، ومش بيشوف أي حاجة تانية في الـ Drive. ولحد ما تربط، النسخ بتتحفظ على الموبايل في Download/Qirsh-Lira.';
   if(linked){ $('#driveEmail').textContent=S.drive.email;
     document.querySelectorAll('#bkToSeg [data-to]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.to===bkTo())) }
