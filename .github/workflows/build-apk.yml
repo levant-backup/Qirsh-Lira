@@ -49,16 +49,21 @@ jobs:
           fi
           [[ "$TEST_CERT_SHA256" =~ ^[[:xdigit:]]{64}$ ]] || { echo "::error::Invalid certificate fingerprint format"; exit 1; }
           umask 077
-          mkdir -p "$HOME/.android"
-          printf '%s' "$TEST_KEYSTORE_BASE64" | base64 --decode > "$HOME/.android/debug.keystore"
-          keytool -list -keystore "$HOME/.android/debug.keystore" -storepass android -alias androiddebugkey >/dev/null
+          KS="$RUNNER_TEMP/qirsh-test-signing.keystore"
+          printf '%s' "$TEST_KEYSTORE_BASE64" | base64 --decode > "$KS"
+          ACTUAL=$(keytool -exportcert -keystore "$KS" -storetype JKS -storepass android -alias androiddebugkey | sha256sum | cut -d ' ' -f 1)
+          if [ "${ACTUAL,,}" != "${TEST_CERT_SHA256,,}" ]; then
+            echo "::error::Stored keystore certificate does not match the configured fingerprint"
+            exit 1
+          fi
+          echo "QIRSH_TEST_KEYSTORE_FILE=$KS" >> "$GITHUB_ENV"
       - name: Build offline test APK
         env:
           VERSION_CODE: ${{ github.run_number }}
           VERSION_NAME: '0.2.0-test'
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon
+          ./gradlew clean assembleDebug --no-daemon --no-build-cache
       - name: Verify APK isolation
         env:
           TEST_CERT_SHA256: ${{ secrets.QIRSH_TEST_CERT_SHA256 }}
@@ -88,6 +93,9 @@ jobs:
           cp "$RUNNER_TEMP/apk-permissions.txt" "$RUNNER_TEMP/qirsh-test/permissions.txt"
           (cd "$RUNNER_TEMP/qirsh-test" && sha256sum Qirsh-Lira-0.2.0-test.apk > SHA256SUMS.txt)
           echo "Internal test APK only. Persistent test certificate verified; separate production signing required." >> "$GITHUB_STEP_SUMMARY"
+      - name: Remove temporary private signing key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/qirsh-test-signing.keystore"
       - uses: actions/upload-artifact@v4
         with:
           name: Qirsh-Lira-Test-APK

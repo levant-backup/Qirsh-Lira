@@ -18,11 +18,17 @@ android {
     }
 
     signingConfigs {
-        // مفتاح ثابت للنسخة التجريبية، عشان كل APK تجريبي جديد يتثبت فوق القديم من غير ما تمسح التطبيق.
-        // لو فيه مفتاح تجريبي سري (DEBUG_KEYSTORE_FILE من GitHub Secrets) بنستخدمه، لأن المفتاح اللي في الريبو
-        // معروف للكل: أي حد يقدر يعمل بيه APK "تحديث" لنسخة .debug ويقرا بيانات المختبرين.
-        // المفتاح اللي في الريبو بيفضل للبناء المحلي بس. نسخة Release بتتوقع بمفتاح سري من GitHub Secrets.
-        // Use the local Android debug key, not the public upstream key.
+        // CI uses an explicitly supplied private test key; never depend on the runner's default debug keystore.
+        System.getenv("QIRSH_TEST_KEYSTORE_FILE")?.let { ks ->
+            require(file(ks).isFile) { "Persistent test keystore is missing" }
+            getByName("debug") {
+                storeFile = file(ks)
+                storeType = "JKS"
+                storePassword = "android"
+                keyAlias = "androiddebugkey"
+                keyPassword = "android"
+            }
+        }
         create("release") {
             val ks = System.getenv("KEYSTORE_FILE")
             if (ks != null && file(ks).exists()) {
@@ -36,6 +42,7 @@ android {
 
     buildTypes {
         debug {
+            signingConfig = signingConfigs.getByName("debug")
             applicationIdSuffix = ".debug"
             versionNameSuffix = "-debug"
         }
