@@ -62,7 +62,7 @@ window.__onBack=()=>{
   if(!$('#rcView').hidden){rcViewClose();return true}
   if(voiceOn){voiceCancel();return true}
   if($('#rsSheet').classList.contains('open')){closeSheets();return true} // may be open over the welcome screen
-  if(!$('#welcome').hidden){ if(!$('#wlS2').hidden){wlGo(1);return true} return false }
+  if(!$('#welcome').hidden){ if(!$('#qlIntro').hidden){if(qlIntroIndex>0){qlIntroGo(qlIntroIndex-1);return true}return false} if(!$('#wlS2').hidden){wlGo(1);return true} qlIntroGo(3);return true }
   if($('#menu').classList.contains('open')){closeMenu();return true}
   if(document.querySelector('.sheet.open')){closeSheets();return true}
   if(spManageOn){spManage(false);return true}
@@ -94,7 +94,28 @@ document.addEventListener('animationend',e=>{if(/^press/.test(e.animationName)){
 (function(){const sel=$('#wlPayday');for(let i=1;i<=31;i++)sel.insertAdjacentHTML('beforeend',`<option value="${i}">يوم ${i}</option>`)})();
 let wlMode='fixed', wlPt='monthly';
 $('#wlPt').onclick=e=>{const b=e.target.closest('[data-pt]'); if(!b) return; wlPt=b.dataset.pt; document.querySelectorAll('#wlPt button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false')); $('#wlPaydayRow').hidden=wlPt==='weekly'||wlPt==='biweekly'};
+let qlIntroIndex=0;
+function qlIntroGo(i){
+  qlIntroIndex=Math.max(0,Math.min(3,i)); const en=LANG==='en';
+  const pages=en?[['Qirsh & Lira','Every penny has value.'],['Manage your expenses','Record income and spending and follow your budget.'],['Reach your goals','Track savings step by step.'],['Clear reports','Understand spending and income with reports.']]:[['قرش وليرة','لأن كل قرش إلو قيمة.'],['إدارة مصروفاتك','سجّل دخلك ومصروفاتك وتابع ميزانيتك بسهولة.'],['حقق أهدافك','تابع ادخارك خطوة بخطوة.'],['تقارير واضحة','افهم دخلك ومصروفاتك من خلال التقارير.']];
+  const icons=['','<path d="M4 7h15a2 2 0 0 1 2 2v10H4a2 2 0 0 1-2-2V6a3 3 0 0 1 3-3h12v4M17 11h4v4h-4a2 2 0 0 1 0-4z"/>','<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="m12 12 8-8m-4 0h4v4"/>','<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 16v-4m4 4V8m4 8v-6"/>'];
+  $('#qlIntro').hidden=false;$('#wlS1').hidden=true;$('#wlS2').hidden=true;$('.wl-dots').hidden=true;
+  $('#welcome').setAttribute('aria-labelledby','qlIntroTitle');
+  $('#qlIntroTitle').textContent=pages[qlIntroIndex][0];$('#qlIntroCopy').textContent=pages[qlIntroIndex][1];
+  $('#qlIntroVisual').innerHTML=qlIntroIndex===0?'<img src="img/qirsh-emblem.svg" alt="">':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">'+icons[qlIntroIndex]+'</svg>';
+  $('#qlIntroNext').textContent=qlIntroIndex===3?(en?'Get started':'ابدأ الآن'):(en?'Next':'التالي');
+  $('#qlIntroSkip').textContent=en?'Skip introduction':'تخطي التعريف';
+  $('#qlIntroBack').textContent=en?'Back':'رجوع';$('#qlIntroBack').hidden=qlIntroIndex===0;
+  $('#qlIntroRestore').textContent=en?'Restore backup':'استعادة نسخة احتياطية';
+  document.querySelectorAll('#qlIntroDots i').forEach((d,k)=>d.classList.toggle('on',k===qlIntroIndex));
+  $('#welcome').scrollTop=0;
+}
+$('#qlIntroNext').onclick=()=>qlIntroIndex===3?wlGo(1):qlIntroGo(qlIntroIndex+1);
+$('#qlIntroSkip').onclick=()=>wlGo(1);
+$('#qlIntroBack').onclick=()=>qlIntroGo(qlIntroIndex-1);
+$('#qlIntroRestore').onclick=()=>$('#restoreBtn').onclick();
 function wlGo(n){
+  $('#qlIntro').hidden=true; $('.wl-dots').hidden=false; $('#welcome').setAttribute('aria-labelledby','wlTitle'); $('#wlTitle').textContent=LANG==='en'?'Set up Qirsh & Lira':'إعداد قرش وليرة';
   $('#wlS1').hidden=n!==1; $('#wlS2').hidden=n!==2;
   document.querySelectorAll('.wl-dots i').forEach((d,i)=>d.classList.toggle('on',i===n-1));
   const el=$(n===1?'#wlS1':'#wlS2'); el.classList.remove('sub-anim'); void el.offsetWidth; el.classList.add('sub-anim'); $('#welcome').scrollTop=0;
@@ -103,7 +124,7 @@ function wlModeSet(m){
   wlMode=m; document.querySelectorAll('#wlSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m));
   $('#wlFixed').hidden=m!=='fixed'; $('#wlOpen').hidden=m!=='open'; $('#wlErr').textContent='';
 }
-function showWelcome(){$('#wlName').value=(S.profile&&S.profile.name)||''; $('#welcome').hidden=false; document.documentElement.style.overflow='hidden'; wlModeSet('fixed'); wlGo(1)}
+function showWelcome(){$('#wlName').value=(S.profile&&S.profile.name)||''; $('#welcome').hidden=false; document.documentElement.style.overflow='hidden'; wlModeSet('fixed'); qlIntroGo(0)}
 function hideWelcome(){const w=$('#welcome'); if(w.hidden) return; w.hidden=true; document.documentElement.style.overflow=''}
 $('#wlSeg').onclick=e=>{const b=e.target.closest('[data-mode]'); if(b) wlModeSet(b.dataset.mode)};
 $('#wlNext1').onclick=()=>{$('#wlName').blur(); wlGo(2)};

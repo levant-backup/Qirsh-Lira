@@ -20,6 +20,7 @@ jobs:
         run: |
           node tools/build-www.cjs --check
           node tests/syria-pilot.cjs
+          node tests/qirsh-ui.cjs
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -28,7 +29,7 @@ jobs:
       - name: Build offline test APK
         env:
           VERSION_CODE: ${{ github.run_number }}
-          VERSION_NAME: '0.1.0-pilot'
+          VERSION_NAME: '0.2.0-test'
         run: |
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon

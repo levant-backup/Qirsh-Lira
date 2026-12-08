@@ -162,8 +162,8 @@ document.documentElement.classList.remove('booting');
 (function(){const r=document.documentElement; if(!r.classList.contains('splash-on')) return;
   let started=false;
   window.__splashGo=()=>{if(started) return; started=true; r.classList.add('splash-go');
-    setTimeout(()=>r.classList.add('splash-out'),760);
-    setTimeout(()=>{r.classList.remove('splash-on','splash-go','splash-out'); splashQ.splice(0).forEach(f=>{try{f()}catch(e){console.error(e)}})},1000)};
+    setTimeout(()=>r.classList.add('splash-out'),3760);
+    setTimeout(()=>{r.classList.remove('splash-on','splash-go','splash-out'); splashQ.splice(0).forEach(f=>{try{f()}catch(e){console.error(e)}})},4000)};
   setTimeout(window.__splashGo, AB?1800:60); // Android calls __splashGo itself as soon as its own splash is gone
 })();
 requestAnimationFrame(()=>setTimeout(renderRest,0));

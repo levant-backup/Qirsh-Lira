@@ -33,7 +33,7 @@
 | `110-profile-currency-income-payments.js` | 381 | Me / profile, app currency change and exchange rates, income list, payment methods. |
 | `120-google-drive-updates-reminder.js` | 320 | Google Drive backup and restore (driveCall, restore sheet), app updates (check / download), the developer message and the periodic support reminder (nudge). |
 | `130-fixed-planned-goals-photo.js` | 187 | Recurring (fixed) expenses with their schedule rules, planned expenses, goals, profile photo. |
-| `140-native-sync-effects-welcome.js` | 128 | Syncing reminders / widget with Android, press pulse and vibration, welcome screen. |
+| `140-native-sync-effects-welcome.js` | 149 | Syncing reminders / widget with Android, press pulse and vibration, welcome screen. |
 | `150-shared-space.js` | 633 | The shared space (Firebase Firestore): create / join / approve, sharing choices, shared records. |
 | `160-receipts.js` | 215 | Receipt photos (IndexedDB) and OCR. |
 | `170-bank-notification-capture.js` | 322 | Payments captured from bank notifications: matching, review, refunds, InstaPay fee. |
@@ -184,7 +184,7 @@ Recurring (fixed) expenses with their schedule rules, planned expenses, goals, p
 ### 140-native-sync-effects-welcome.js
 Syncing reminders / widget with Android, press pulse and vibration, welcome screen.
 
-`syncWidget` `syncNative` `wlMode` `wlGo` `wlModeSet` `showWelcome` `hideWelcome`
+`syncWidget` `syncNative` `wlMode` `qlIntroIndex` `qlIntroGo` `wlGo` `wlModeSet` `showWelcome` `hideWelcome`
 
 ### 150-shared-space.js
 The shared space (Firebase Firestore): create / join / approve, sharing choices, shared records.

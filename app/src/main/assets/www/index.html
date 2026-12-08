@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>مليم</title>
+<title>قرش وليرة</title>
 <script>/* hide the page until the app script has decided what to show (lock / welcome); 3s safety net.
-   Cold start: the opening animation, once per app session (not after switching member), never with reduced motion. */(function(){var r=document.documentElement;r.classList.add('booting');setTimeout(function(){r.classList.remove('booting')},3000);try{var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(!rm&&!sessionStorage.getItem('maleem.splashed')){sessionStorage.setItem('maleem.splashed','1');r.classList.add('splash-on');setTimeout(function(){r.classList.remove('splash-on')},4500)}}catch(e){}})()</script>
+   Cold start: the opening animation, once per app session (not after switching member), never with reduced motion. */(function(){var r=document.documentElement;r.classList.add('booting');setTimeout(function(){r.classList.remove('booting')},3000);try{var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(!rm&&!sessionStorage.getItem('maleem.splashed')){sessionStorage.setItem('maleem.splashed','1');r.classList.add('splash-on');setTimeout(function(){r.classList.remove('splash-on')},8000)}}catch(e){}})()</script>
 <link rel="icon" href="img/maleem-logo.png">
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
@@ -1605,10 +1605,46 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   .fab{left:max(18px,calc(50% - 380px + 18px))}
   .mic-fab{left:max(25px,calc(50% - 380px + 25px))}
 }
+
+/* Qirsh & Lira opening and optional introductory tour. No data or account creation. */
+html.splash-on #splash{gap:clamp(8px,2vh,20px);padding:16px;box-sizing:border-box;overflow:hidden}
+.ql-splash-art{width:min(68vw,44vh,330px);aspect-ratio:1;opacity:0;animation:ql-art-in .6s ease-out forwards paused}
+.ql-splash-art svg{display:block;width:100%;height:100%}
+.ql-splash-art .ql-coin{opacity:0;animation:ql-coin-drop 1.2s .6s cubic-bezier(.45,.02,.78,.85) forwards paused}
+.ql-splash-name{opacity:0;transform:translateY(8px);font-size:clamp(1.65rem,5vw,2.7rem);font-weight:700;line-height:1.35;text-align:center;color:var(--ink);animation:ql-name-in .7s 2.1s ease-out forwards paused}
+.ql-splash-name span,.ql-splash-name small{display:block;font-size:.45em;font-weight:600;margin-top:.35em}
+.ql-splash-name span{letter-spacing:.13em}
+html.splash-go .ql-splash-art,html.splash-go .ql-splash-art .ql-coin,html.splash-go .ql-splash-name{animation-play-state:running}
+@keyframes ql-art-in{to{opacity:1}}
+@keyframes ql-coin-drop{0%{opacity:0;transform:translateY(-28px)} 15%{opacity:1} 78%{opacity:1;transform:translate(-13px,52px)} 100%{opacity:0;transform:translate(-13px,78px)}}
+@keyframes ql-name-in{to{opacity:1;transform:none}}
+.ql-intro-visual{margin:0 auto 18px;width:min(58vw,36vh,224px);aspect-ratio:1;display:grid;place-items:center;color:#34564B;background:radial-gradient(circle,#EAE7DB 0 49%,transparent 50%);border-radius:50%}
+.ql-intro-visual img{width:100%;height:100%;object-fit:contain}
+.ql-intro-visual svg{width:56%;height:56%}
+.ql-intro-dots{display:flex;justify-content:center;gap:7px;margin:18px 0}
+.ql-intro-dots i{width:8px;height:8px;border-radius:20px;background:var(--line)}
+.ql-intro-dots i.on{width:22px;background:var(--brand)}
+.ql-setup-logo{width:110px;margin:0 auto 12px}.ql-setup-logo img{display:block;width:100%}
+@media(min-width:760px){.welcome .wl-in{max-width:440px}}
+@media(prefers-reduced-motion:reduce){.ql-splash-art,.ql-splash-name,.ql-splash-art .ql-coin{animation:none;opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<div id="splash" aria-hidden="true"><div class="sp-tile"><img src="img/splash-mark.png" alt=""></div><div class="sp-word">مليم</div></div>
+<div id="splash" aria-hidden="true" data-notr><div class="ql-splash-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true">
+<g stroke-linejoin="round" stroke-linecap="round">
+<path d="M111 390V238C111 155 180 104 256 49C332 104 401 155 401 238V390" fill="#EAE7DB" stroke="#34564B" stroke-width="8"/>
+<path d="M143 380V239C143 176 199 126 256 84C313 126 369 176 369 239V380" fill="#34564B" stroke="#AD9168" stroke-width="7"/>
+<g fill="none" stroke="#AD9168" stroke-width="4"><path d="M256 98l15 33 34-13-10 34 31 16-33 10 5 35-27-22-15 32-15-32-27 22 5-35-33-10 31-16-10-34 34 13z"/><path d="M143 240l29-21 25 12 10-28m162 37-29-21-25 12-10-28"/></g>
+<g stroke="#34564B" stroke-width="5"><path d="M117 222l28 6m-15-52 27 15m-4-48 24 20m1-45 21 24m14-49 17 26m26-70v35m43 9-17 26m48-1-21 24m46 1-24 20m47 13-27 15m41 31-28 6"/></g>
+<g class="ql-coin"><ellipse cx="267" cy="215" rx="25" ry="34" transform="rotate(32 267 215)" fill="#E2B96E" stroke="#AD9168" stroke-width="5"/></g>
+<path d="M200 292Q183 312 183 337Q183 386 254 386Q325 386 325 337Q325 312 308 292Z" fill="#34564B" stroke="#AD9168" stroke-width="6"/>
+<ellipse cx="254" cy="285" rx="63" ry="17" fill="#E2B96E" stroke="#AD9168" stroke-width="5"/><rect x="230" y="280" width="48" height="8" rx="4" fill="#34564B"/>
+<path d="M190 317Q254 331 318 317" fill="none" stroke="#AD9168" stroke-width="5"/>
+<g fill="none" stroke="#EAE7DB" stroke-width="4"><path d="M254 334l10 11 14 2-10 11-2 14-12-8-12 8-2-14-10-11 14-2z"/><path d="M218 340l7 10-7 10-7-10zM290 340l7 10-7 10-7-10z"/></g>
+<g fill="#E2B96E" stroke="#AD9168" stroke-width="3"><path d="M318 340v37c0 11 44 11 44 0v-37z"/><ellipse cx="340" cy="340" rx="22" ry="8"/><path d="M318 352c0 10 44 10 44 0m-44 12c0 10 44 10 44 0" fill="none"/><path d="M291 366v24c0 9 37 9 37 0v-24z"/><ellipse cx="309.5" cy="366" rx="18.5" ry="7"/></g>
+<path d="M94 411Q167 367 242 400T420 391Q343 439 253 421T94 411Z" fill="#EAE7DB" stroke="#34564B" stroke-width="4"/>
+<path d="M94 411Q167 381 242 411T361 428Q295 452 225 426T94 411Z" fill="#AD9168"/>
+</g></svg></div><div class="ql-splash-name">قرش وليرة<span lang="en" dir="ltr">QIRSH &amp; LIRA</span><small>لأن كل قرش إلو قيمة.</small></div></div>
 <div class="app">
 
   <!-- المصروفات -->
@@ -2901,9 +2937,18 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <!-- Welcome (first run) -->
 <div class="welcome" id="welcome" role="dialog" aria-modal="true" aria-labelledby="wlTitle" hidden>
   <div class="wl-in">
+    <div id="qlIntro" data-notr hidden>
+      <div class="ql-intro-visual" id="qlIntroVisual" aria-hidden="true"></div>
+      <h1 id="qlIntroTitle"></h1><p class="wl-sub" id="qlIntroCopy"></p>
+      <div class="ql-intro-dots" id="qlIntroDots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <button class="btn primary wl-btn" id="qlIntroNext" type="button">التالي</button>
+      <button class="linkbtn wl-link" id="qlIntroSkip" type="button">تخطي</button>
+      <button class="linkbtn wl-link" id="qlIntroBack" type="button" hidden>رجوع</button>
+      <button class="linkbtn wl-link" id="qlIntroRestore" type="button">استعادة نسخة احتياطية</button>
+    </div>
     <div id="wlS1">
-      <div class="wl-logo" aria-hidden="true"><img src="img/maleem-logo.png" alt=""></div>
-      <h1 id="wlTitle">أهلاً بيك في مليم</h1>
+      <div class="ql-setup-logo" aria-hidden="true"><img src="img/qirsh-emblem.svg" alt=""></div>
+      <h1 id="wlTitle" data-notr>إعداد قرش وليرة</h1>
       <p class="wl-sub">سجّل مصاريفك بسهولة وتابع ميزانيتك. بياناتك بتفضل على موبايلك.</p>
       <label class="wl-lab" for="wlName">اسمك (اختياري)</label>
       <div class="field"><input id="wlName" type="text" maxlength="24" placeholder="مثلاً محمد" autocomplete="given-name"></div>
@@ -9549,7 +9594,7 @@ window.__onBack=()=>{
   if(!$('#rcView').hidden){rcViewClose();return true}
   if(voiceOn){voiceCancel();return true}
   if($('#rsSheet').classList.contains('open')){closeSheets();return true} // may be open over the welcome screen
-  if(!$('#welcome').hidden){ if(!$('#wlS2').hidden){wlGo(1);return true} return false }
+  if(!$('#welcome').hidden){ if(!$('#qlIntro').hidden){if(qlIntroIndex>0){qlIntroGo(qlIntroIndex-1);return true}return false} if(!$('#wlS2').hidden){wlGo(1);return true} qlIntroGo(3);return true }
   if($('#menu').classList.contains('open')){closeMenu();return true}
   if(document.querySelector('.sheet.open')){closeSheets();return true}
   if(spManageOn){spManage(false);return true}
@@ -9581,7 +9626,28 @@ document.addEventListener('animationend',e=>{if(/^press/.test(e.animationName)){
 (function(){const sel=$('#wlPayday');for(let i=1;i<=31;i++)sel.insertAdjacentHTML('beforeend',`<option value="${i}">يوم ${i}</option>`)})();
 let wlMode='fixed', wlPt='monthly';
 $('#wlPt').onclick=e=>{const b=e.target.closest('[data-pt]'); if(!b) return; wlPt=b.dataset.pt; document.querySelectorAll('#wlPt button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false')); $('#wlPaydayRow').hidden=wlPt==='weekly'||wlPt==='biweekly'};
+let qlIntroIndex=0;
+function qlIntroGo(i){
+  qlIntroIndex=Math.max(0,Math.min(3,i)); const en=LANG==='en';
+  const pages=en?[['Qirsh & Lira','Every penny has value.'],['Manage your expenses','Record income and spending and follow your budget.'],['Reach your goals','Track savings step by step.'],['Clear reports','Understand spending and income with reports.']]:[['قرش وليرة','لأن كل قرش إلو قيمة.'],['إدارة مصروفاتك','سجّل دخلك ومصروفاتك وتابع ميزانيتك بسهولة.'],['حقق أهدافك','تابع ادخارك خطوة بخطوة.'],['تقارير واضحة','افهم دخلك ومصروفاتك من خلال التقارير.']];
+  const icons=['','<path d="M4 7h15a2 2 0 0 1 2 2v10H4a2 2 0 0 1-2-2V6a3 3 0 0 1 3-3h12v4M17 11h4v4h-4a2 2 0 0 1 0-4z"/>','<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="m12 12 8-8m-4 0h4v4"/>','<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 16v-4m4 4V8m4 8v-6"/>'];
+  $('#qlIntro').hidden=false;$('#wlS1').hidden=true;$('#wlS2').hidden=true;$('.wl-dots').hidden=true;
+  $('#welcome').setAttribute('aria-labelledby','qlIntroTitle');
+  $('#qlIntroTitle').textContent=pages[qlIntroIndex][0];$('#qlIntroCopy').textContent=pages[qlIntroIndex][1];
+  $('#qlIntroVisual').innerHTML=qlIntroIndex===0?'<img src="img/qirsh-emblem.svg" alt="">':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">'+icons[qlIntroIndex]+'</svg>';
+  $('#qlIntroNext').textContent=qlIntroIndex===3?(en?'Get started':'ابدأ الآن'):(en?'Next':'التالي');
+  $('#qlIntroSkip').textContent=en?'Skip introduction':'تخطي التعريف';
+  $('#qlIntroBack').textContent=en?'Back':'رجوع';$('#qlIntroBack').hidden=qlIntroIndex===0;
+  $('#qlIntroRestore').textContent=en?'Restore backup':'استعادة نسخة احتياطية';
+  document.querySelectorAll('#qlIntroDots i').forEach((d,k)=>d.classList.toggle('on',k===qlIntroIndex));
+  $('#welcome').scrollTop=0;
+}
+$('#qlIntroNext').onclick=()=>qlIntroIndex===3?wlGo(1):qlIntroGo(qlIntroIndex+1);
+$('#qlIntroSkip').onclick=()=>wlGo(1);
+$('#qlIntroBack').onclick=()=>qlIntroGo(qlIntroIndex-1);
+$('#qlIntroRestore').onclick=()=>$('#restoreBtn').onclick();
 function wlGo(n){
+  $('#qlIntro').hidden=true; $('.wl-dots').hidden=false; $('#welcome').setAttribute('aria-labelledby','wlTitle'); $('#wlTitle').textContent=LANG==='en'?'Set up Qirsh & Lira':'إعداد قرش وليرة';
   $('#wlS1').hidden=n!==1; $('#wlS2').hidden=n!==2;
   document.querySelectorAll('.wl-dots i').forEach((d,i)=>d.classList.toggle('on',i===n-1));
   const el=$(n===1?'#wlS1':'#wlS2'); el.classList.remove('sub-anim'); void el.offsetWidth; el.classList.add('sub-anim'); $('#welcome').scrollTop=0;
@@ -9590,7 +9656,7 @@ function wlModeSet(m){
   wlMode=m; document.querySelectorAll('#wlSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m));
   $('#wlFixed').hidden=m!=='fixed'; $('#wlOpen').hidden=m!=='open'; $('#wlErr').textContent='';
 }
-function showWelcome(){$('#wlName').value=(S.profile&&S.profile.name)||''; $('#welcome').hidden=false; document.documentElement.style.overflow='hidden'; wlModeSet('fixed'); wlGo(1)}
+function showWelcome(){$('#wlName').value=(S.profile&&S.profile.name)||''; $('#welcome').hidden=false; document.documentElement.style.overflow='hidden'; wlModeSet('fixed'); qlIntroGo(0)}
 function hideWelcome(){const w=$('#welcome'); if(w.hidden) return; w.hidden=true; document.documentElement.style.overflow=''}
 $('#wlSeg').onclick=e=>{const b=e.target.closest('[data-mode]'); if(b) wlModeSet(b.dataset.mode)};
 $('#wlNext1').onclick=()=>{$('#wlName').blur(); wlGo(2)};
@@ -10948,8 +11014,8 @@ document.documentElement.classList.remove('booting');
 (function(){const r=document.documentElement; if(!r.classList.contains('splash-on')) return;
   let started=false;
   window.__splashGo=()=>{if(started) return; started=true; r.classList.add('splash-go');
-    setTimeout(()=>r.classList.add('splash-out'),760);
-    setTimeout(()=>{r.classList.remove('splash-on','splash-go','splash-out'); splashQ.splice(0).forEach(f=>{try{f()}catch(e){console.error(e)}})},1000)};
+    setTimeout(()=>r.classList.add('splash-out'),3760);
+    setTimeout(()=>{r.classList.remove('splash-on','splash-go','splash-out'); splashQ.splice(0).forEach(f=>{try{f()}catch(e){console.error(e)}})},4000)};
   setTimeout(window.__splashGo, AB?1800:60); // Android calls __splashGo itself as soon as its own splash is gone
 })();
 requestAnimationFrame(()=>setTimeout(renderRest,0));
