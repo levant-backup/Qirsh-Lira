@@ -97,14 +97,14 @@ $('#wlPt').onclick=e=>{const b=e.target.closest('[data-pt]'); if(!b) return; wlP
 let qlIntroIndex=0;
 function qlIntroGo(i){
   qlIntroIndex=Math.max(0,Math.min(3,i)); const en=LANG==='en';
-  const pages=en?[['Qirsh & Lira','Every penny has value.'],['Manage your expenses','Record income and spending and follow your budget.'],['Reach your goals','Track savings step by step.'],['Clear reports','Understand spending and income with reports.']]:[['قرش وليرة','لأن كل قرش إلو قيمة.'],['إدارة مصروفاتك','سجّل دخلك ومصروفاتك وتابع ميزانيتك بسهولة.'],['حقق أهدافك','تابع ادخارك خطوة بخطوة.'],['تقارير واضحة','افهم دخلك ومصروفاتك من خلال التقارير.']];
-  const icons=['','<path d="M4 7h15a2 2 0 0 1 2 2v10H4a2 2 0 0 1-2-2V6a3 3 0 0 1 3-3h12v4M17 11h4v4h-4a2 2 0 0 1 0-4z"/>','<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="m12 12 8-8m-4 0h4v4"/>','<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 16v-4m4 4V8m4 8v-6"/>'];
+  const pages=en?[['Qirsh & Lira','Every penny has value.'],['Manage your expenses','Record income and spending and follow your budget.'],['Reach your goals','Track savings step by step.'],['Clear reports','Understand spending and income with reports.']]:[['قرش وليرة','لأن كل قرش إلو قيمة.'],['إدارة مصروفاتك','سجّل دخلك ومصروفاتك اليومية وتابع رصيدك بكل سهولة.'],['حقق أهدافك','حدّد أهدافك المالية ووفّر تدريجياً لتحقيقها خطوة بخطوة.'],['تقارير واضحة','إحصاءات ذكية ورسوم بيانية تساعدك على فهم عادات إنفاقك.']];
+  const artwork=["qirsh-emblem-approved.png","qirsh-intro-expenses.webp","qirsh-intro-goals.webp","qirsh-intro-reports.webp"];
   $('#qlIntro').hidden=false;$('#wlS1').hidden=true;$('#wlS2').hidden=true;$('.wl-dots').hidden=true;
   $('#welcome').setAttribute('aria-labelledby','qlIntroTitle');
   $('#qlIntroTitle').textContent=pages[qlIntroIndex][0];$('#qlIntroCopy').textContent=pages[qlIntroIndex][1];
-  $('#qlIntroVisual').innerHTML=qlIntroIndex===0?'<img src="img/qirsh-emblem-approved.png" alt="">':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">'+icons[qlIntroIndex]+'</svg>';
+  $('#qlIntroVisual').innerHTML='<img src="img/'+artwork[qlIntroIndex]+'" alt="">'; $('#qlIntro').dataset.page=String(qlIntroIndex);
   $('#qlIntroNext').textContent=qlIntroIndex===3?(en?'Get started':'ابدأ الآن'):(en?'Next':'التالي');
-  $('#qlIntroSkip').textContent=en?'Skip introduction':'تخطي التعريف';
+  $('#qlIntroSkip').textContent=en?'Skip introduction':'تخطي';
   $('#qlIntroBack').textContent=en?'Back':'رجوع';$('#qlIntroBack').hidden=qlIntroIndex===0;
   $('#qlIntroRestore').textContent=en?'Restore backup':'استعادة نسخة احتياطية';
   document.querySelectorAll('#qlIntroDots i').forEach((d,k)=>d.classList.toggle('on',k===qlIntroIndex));

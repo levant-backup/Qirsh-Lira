@@ -156,3 +156,33 @@ html.splash-go .ql-splash-art,html.splash-go .ql-splash-art .ql-coin,html.splash
 .ql-splash-art img{display:block;width:100%;height:100%;object-fit:contain}
 .ql-intro-visual:has(img){background:none;border-radius:0}
 .ql-setup-logo img{height:auto;object-fit:contain}
+/* QL-UI-001: approved artwork and high-contrast warm identity. */
+#qlIntro:not([hidden]){display:flex;flex-direction:column;align-items:stretch;text-align:center;padding:clamp(8px,2vh,20px) 0}
+#qlIntro .ql-intro-visual{width:min(65vw,34dvh,250px);aspect-ratio:1;margin:0 auto 22px;background:none;border-radius:0;opacity:1;filter:none}
+#qlIntro[data-page="0"] .ql-intro-visual{width:min(70vw,38dvh,290px);aspect-ratio:480/528}
+#qlIntro .ql-intro-visual img{display:block;width:100%;height:100%;object-fit:contain;opacity:1;filter:none}
+#qlIntroTitle{font-weight:800;font-size:clamp(1.6rem,6vw,2.1rem);color:#174D35;line-height:1.35}
+#qlIntroCopy{font-weight:500;line-height:1.7;color:#34382D;max-width:320px;margin:0 auto}
+#welcome:has(#qlIntro:not([hidden])){background-color:#F8F1E5;background-image:repeating-linear-gradient(45deg,transparent 0 23px,rgba(179,138,66,.055) 23px 25px,transparent 25px 48px),repeating-linear-gradient(-45deg,transparent 0 23px,rgba(179,138,66,.055) 23px 25px,transparent 25px 48px);color:#242820;color-scheme:light}
+#qlIntro .ql-intro-dots{margin:22px 0 12px;gap:9px}
+#qlIntro .ql-intro-dots i{width:9px;height:9px;background:#D4B577}
+#qlIntro .ql-intro-dots i.on{background:#174D35}
+#qlIntroNext{background:linear-gradient(180deg,#286047,#174D35);color:white;border:0;border-radius:999px;min-height:48px;font-weight:700}
+#qlIntro .wl-link{color:#174D35;min-height:40px;margin-top:3px}
+#qlIntro[data-page="3"] #qlIntroNext{margin-top:12px}
+@media(max-height:650px){#qlIntro .ql-intro-visual{width:min(52vw,28dvh,190px);margin-bottom:10px}#qlIntro .ql-intro-dots{margin:12px 0 4px}}
+:root[data-accent="qirsh"]:not([data-style])[data-theme="light"]{--bg:#F8F1E5;--surface:#FFF9EF;--surface-2:#F0E7D7;--ink:#24382F;--gold:#B38A42;--line:rgba(132,106,65,.19);--brand:#174D35;--brand-2:#103B29}
+:root[data-accent="qirsh"]:not([data-style]) :is(.ql-quick button,.acc-row,.goal,.card){border-radius:16px}
+:root[data-accent="qirsh"]:not([data-style]) .ql-quick button{min-height:70px;gap:7px}
+:root[data-accent="qirsh"]:not([data-style]) .ql-quick button svg{width:25px;height:25px}
+:root[data-accent="qirsh"]:not([data-style]) :is(#addAcc,#addSav,#saveBtn,#inSave){border-radius:12px;font-weight:700;min-height:46px}
+:root[data-accent="qirsh"]:not([data-style]) #sheet .sheet-head{background:#A44732;color:#fff;border-radius:12px;padding:12px;position:relative}
+:root[data-accent="qirsh"]:not([data-style]) #sheet .sheet-head h2{color:#fff}
+:root[data-accent="qirsh"]:not([data-style]) #inTitle{background:#174D35;color:#fff;border-radius:12px;padding:12px}
+:root[data-accent="qirsh"]:not([data-style]) :is(#amountBox,#inAmtBox){background:var(--surface);border:1px solid var(--line);border-radius:14px;padding-block:16px}
+:root[data-accent="qirsh"]:not([data-style]) :is(#amountBox,#inAmtBox) .v{color:var(--brand);font-weight:800}
+:root[data-accent="qirsh"]:not([data-style]) :is(#accTotal,#savTotal){font-size:1.35rem;font-weight:800;color:var(--ink)}
+:root[data-accent="qirsh"]:not([data-style]) .acc-row .ai{color:var(--gold);background:var(--surface)}
+:root[data-accent="qirsh"]:not([data-style]) .acc-row .ab{font-weight:800}
+:root[data-accent="qirsh"]:not([data-style]) .nav button[aria-current="page"]{color:var(--brand);font-weight:800}
+@media(min-width:760px){:root[data-accent="qirsh"]:not([data-style]) #v-expenses.active{gap:16px}:root[data-accent="qirsh"]:not([data-style]) .ql-quick button{min-height:80px}}
