@@ -3473,6 +3473,15 @@ const payOf=x=>PAY[x.pay]?x.pay:'cash';
 if(!S.fixedLog||typeof S.fixedLog!=='object') S.fixedLog={};
 if(!S.currency) S.currency='SYP';
 const CURRENCIES=[{id:'EGP',s:'ج.م',n:'جنيه مصري'},{id:'SAR',s:'ر.س',n:'ريال سعودي'},{id:'AED',s:'د.إ',n:'درهم إماراتي'},{id:'KWD',s:'د.ك',n:'دينار كويتي'},{id:'QAR',s:'ر.ق',n:'ريال قطري'},{id:'BHD',s:'د.ب',n:'دينار بحريني'},{id:'OMR',s:'ر.ع',n:'ريال عماني'},{id:'JOD',s:'د.أ',n:'دينار أردني'},{id:'DZD',s:'د.ج',n:'دينار جزائري'},{id:'SDG',s:'ج.س',n:'جنيه سوداني'},{id:'USD',s:'$',n:'دولار أمريكي'},{id:'EUR',s:'€',n:'يورو'},{id:'GBP',s:'£',n:'جنيه إسترليني'},{id:'ILS',s:'₪',n:'شيكل'},{id:'TRY',s:'TRY',n:'ليرة تركية'},{id:'SYP',s:'ل.س',n:'ليرة سورية جديدة'},{id:'LBP',s:'LBP',n:'ليرة لبنانية'}];
+// Product currency policy: retain all legacy definitions for parsing, backup and historical records.
+const QL_OTHER_CURRENCIES_ENABLED=false;
+const QL_ACTIVE_CURRENCIES=['SYP','USD','EUR'];
+function qlCurrencyChoices(legacy){
+  if(QL_OTHER_CURRENCIES_ENABLED)return CURRENCIES.slice();
+  const active=QL_ACTIVE_CURRENCIES.map(id=>CURRENCIES.find(c=>c.id===id)).filter(Boolean);
+  const old=CURRENCIES.find(c=>c.id===legacy);
+  return old&&!QL_ACTIVE_CURRENCIES.includes(old.id)?active.concat(old):active;
+}
 const CS=()=>(CURRENCIES.find(c=>c.id===S.currency)||CURRENCIES[0]).s;
 /* Currencies the person adds himself (Settings ▸ بياناتي ▸ عملة تانية): any currency that has a rate in rates.json, so the conversion is real.
    They live in S.curs (codes only) and are pushed into CURRENCIES, so every screen, account and backup sees them like the built-in ones. */
@@ -4940,7 +4949,7 @@ function openAccSheet(id){
   const a=id?ACC(id):null; accEdit=a?a.id:null; accType=a?a.type:'bank'; accDelAsk=false; accSav=!!(a&&a.sav);
   $('#accTitle').textContent=a?(a.sav?'تعديل المدخرات':'تعديل حساب'):'حساب جديد';
   $('#accName').value=a?a.name:''; $('#accBank').value=a?a.bank:''; $('#accLast4').value=a?a.last4:''; $('#accPhone').value=a?a.phone:'';
-  $('#accCur').innerHTML=CURRENCIES.map(c=>`<option value="${c.id}">${c.n} (${c.s})</option>`).join('');
+  $('#accCur').innerHTML=qlCurrencyChoices(a?a.cur:S.currency).map(c=>`<option value="${c.id}">${c.n} (${c.s})</option>`).join('');
   $('#accCur').value=a?a.cur:S.currency; const used=!!(a&&accUsed(a.id)); $('#accCur').disabled=used; $('#accCurNote').hidden=!used;
   accBalInit=a?String(accBal(a.id)):''; $('#accBal').value=accBalInit; $('#accBalLab').textContent=a?'الرصيد الحالي':'الرصيد دلوقتي';
   $('#accLow').value=a&&a.low?a.low:''; $('#accRecon').hidden=!a; $('#accCashRow').hidden=!(a&&a.type!=='cash');
@@ -8082,7 +8091,7 @@ function captureCurrencyCode(raw){
   return codes[s]||s.toUpperCase();
 }
 function entryCurrencyOptions(el,cur){
-  el.innerHTML=CURRENCIES.map(c=>`<option value="${esc(c.id)}">${esc(c.id)} · ${esc(curSym(c.id))}</option>`).join('');el.value=cur||S.currency;
+  el.innerHTML=qlCurrencyChoices(cur||S.currency).map(c=>`<option value="${esc(c.id)}">${esc(c.id)} · ${esc(curSym(c.id))}</option>`).join('');el.value=cur||S.currency;
 }
 function entryOriginal(x){return x&&x.o&&!x.o.p?{a:x.o.a,c:x.o.c}:x?{a:x.amount,c:S.currency}:null}
 function entryValue(raw,cur,old){
@@ -8369,7 +8378,7 @@ function paintDebtCurrency(){
 function debtAccountPreview(prefix){const d=prefix==='pay'?S.debts.find(x=>x.id===payFor):prefix==='dAdd'?S.debts.find(x=>x.id===addFor):null,cur=d?debtCur(d):debtCurSel,a=ACC($('#'+prefix+'Acc').value),v=parseFloat($('#'+prefix+'Amt').value);const out=$('#'+prefix+'Fx');out.textContent='';if(a&&a.cur!==cur&&v>0){const amt=debtToAcc(v,a,cur);out.textContent=amt==null?TX('مفيش سعر تحويل متاح'):TX('المبلغ في الحساب')+': '+fmt(amt)+' '+curSym(a.cur)+' · 1 '+cur+' = '+rateFor(cur,a.cur)+' '+a.cur}}
 ['debt','pay','dAdd'].forEach(p=>{$('#'+p+'Amt').addEventListener('input',()=>debtAccountPreview(p));$('#'+p+'Acc').addEventListener('change',()=>debtAccountPreview(p))});
 function closeDebtCurrency(){$('#debtCurMenu').classList.remove('open');$('#debtCurPick').setAttribute('aria-expanded','false')}
-$('#debtCurPick').onclick=e=>{e.stopPropagation();const m=$('#debtCurMenu');if(m.classList.contains('open')){closeDebtCurrency();return}m.innerHTML=CURRENCIES.map(c=>`<button type="button" role="menuitemradio" data-cur="${c.id}" aria-checked="${c.id===debtCurSel}"><span>${esc(TX(c.n))}</span><small dir="ltr">${c.id} · ${esc(c.s)}</small></button>`).join('');m.classList.add('open');e.currentTarget.setAttribute('aria-expanded','true');const r=e.currentTarget.getBoundingClientRect();m.style.left=Math.max(8,Math.min(r.left,innerWidth-m.offsetWidth-8))+'px';m.style.top=Math.max(8,Math.min(r.bottom+6,innerHeight-m.offsetHeight-8))+'px'};
+$('#debtCurPick').onclick=e=>{e.stopPropagation();const m=$('#debtCurMenu');if(m.classList.contains('open')){closeDebtCurrency();return}m.innerHTML=qlCurrencyChoices(debtCurSel).map(c=>`<button type="button" role="menuitemradio" data-cur="${c.id}" aria-checked="${c.id===debtCurSel}"><span>${esc(TX(c.n))}</span><small dir="ltr">${c.id} · ${esc(c.s)}</small></button>`).join('');m.classList.add('open');e.currentTarget.setAttribute('aria-expanded','true');const r=e.currentTarget.getBoundingClientRect();m.style.left=Math.max(8,Math.min(r.left,innerWidth-m.offsetWidth-8))+'px';m.style.top=Math.max(8,Math.min(r.bottom+6,innerHeight-m.offsetHeight-8))+'px'};
 $('#debtCurMenu').onclick=e=>{const b=e.target.closest('[data-cur]');if(!b)return;debtCurSel=b.dataset.cur;const x=debtEdit&&S.debts.find(d=>d.id===debtEdit);if(x){const k=debtCur(x)===debtCurSel?1:rateFor(debtCur(x),debtCurSel);$('#debtRate').value=k>0?String(k):'';$('#debtAmt').value=k>0?String(r2(x.amount*k)):''}closeDebtCurrency();paintDebtCurrency();debtAccountPreview('debt')};
 $('#debtRate').oninput=()=>{const x=debtEdit&&S.debts.find(d=>d.id===debtEdit),k=parseFloat($('#debtRate').value);if(x)$('#debtAmt').value=k>0?String(r2(x.amount*k)):'';paintDebtCurrency();debtAccountPreview('debt')};
 document.addEventListener('click',e=>{if(!e.target.closest('#debtCurPick,#debtCurMenu'))closeDebtCurrency()});
@@ -8820,8 +8829,8 @@ function renderMe(){
 function applyCurrency(){document.querySelectorAll('.cur').forEach(e=>e.textContent=CS())}
 function fillCurSelects(){
   const cs=$('#currencySel'); if(!cs) return; const v=cs.value;
-  cs.innerHTML=CURRENCIES.map(c=>`<option value="${esc(c.id)}">${esc(c.n)} (${esc(c.s)})</option>`).join('')+'<option value="__more">＋ عملة تانية…</option>';
-  cs.value=CURRENCIES.some(c=>c.id===v)?v:S.currency;
+  cs.innerHTML=qlCurrencyChoices(S.currency).map(c=>`<option value="${esc(c.id)}">${esc(c.n)} (${esc(c.s)})</option>`) .join('')+(QL_OTHER_CURRENCIES_ENABLED?'<option value="__more">＋ عملة تانية…</option>':'');
+  cs.value=qlCurrencyChoices(S.currency).some(c=>c.id===v)?v:S.currency;
 }
 fillCurSelects();
 /* the "other currency" picker: only currencies that have a real rate in rates.json */
@@ -8829,6 +8838,7 @@ fillCurSelects();
    like SYP is always there. If no rate is published for it, the person types today's dollar rate (see curAsk). */
 const WORLD_CUR='AED AFN ALL AMD ANG AOA ARS AUD AWG AZN BAM BBD BDT BGN BHD BIF BMD BND BOB BRL BSD BTN BWP BYN BZD CAD CDF CHF CLP CNY COP CRC CUP CVE CZK DJF DKK DOP DZD EGP ERN ETB EUR FJD FKP GBP GEL GHS GIP GMD GNF GTQ GYD HKD HNL HTG HUF IDR ILS INR IQD IRR ISK JMD JOD JPY KES KGS KHR KMF KPW KRW KWD KYD KZT LAK LBP LKR LRD LSL LYD MAD MDL MGA MKD MMK MNT MOP MRU MUR MVR MWK MXN MYR MZN NAD NGN NIO NOK NPR NZD OMR PAB PEN PGK PHP PKR PLN PYG QAR RON RSD RUB RWF SAR SBD SCR SDG SEK SGD SHP SLE SOS SRD SSP STN SVC SYP SZL THB TJS TMT TND TOP TRY TTD TWD TZS UAH UGX USD UYU UZS VES VND VUV WST XAF XCD XCG XOF XPF YER ZAR ZMW ZWG'.split(' ');
 function curPool(){
+  if(!QL_OTHER_CURRENCIES_ENABLED)return [];
   const r=(RT.data&&RT.data.rates)||{};
   return WORLD_CUR.filter(c=>!CUR_SKIP.has(c)&&!CURRENCIES.some(x=>x.id===c))
     .map(c=>({id:c,ar:curNameAr(c),en:curNameEn(c),own:!!RT.data&&!(+r[c]>0)&&!(manRate(c)>0)})).sort((a,b)=>a.ar.localeCompare(b.ar,'ar'));
@@ -8840,6 +8850,7 @@ function curAddPaint(){
   $('#curAddMsg').textContent= !all.length? 'مفيش عملات تانية متاحة' : !hit.length? 'مفيش عملة بالاسم ده. جرّب الكود (زي TRY) أو اسم تاني' : hit.length>80? 'اكتب أكتر عشان تضيّق القايمة' : '';
 }
 function openCurAdd(){
+  if(!QL_OTHER_CURRENCIES_ENABLED)return;
   $('#curAddQ').value=''; $('#curAddList').innerHTML=''; $('#curAddMsg').textContent='';
   rateFor('USD','EGP'); // loads the saved copy of the rates, if there is one
   openSheetEl('curAddSheet'); curAddPaint();
@@ -8891,6 +8902,7 @@ function curManPaint(){
 $('#curMan').addEventListener('input',curManPaint);
 function curAsk(to){
   const from=S.currency; if(!to||to===from) return;
+  if(!qlCurrencyChoices(from).some(c=>c.id===to)){$('#currencySel').value=from;return}
   const back=()=>{$('#currencySel').value=S.currency};
   if(!curHasMoney()){S.currency=to;save();applyCurrency();renderAll();toast('العملة بقت '+CUR_NAME(to));return} // nothing to convert yet
   const bl=curSharedBlock();
@@ -10716,7 +10728,7 @@ function renderCaps(){
       <div class="ut" data-capdet="${esc(e.id)}"><b>${money(c.amount)} <small style="display:inline">${capCur(c)}</small></b>
         <small>${esc(title)}${!e.pair&&c.merchant&&c.source?' · '+esc(c.source):''} · ${esc(capAgo(c.at))}</small>
         ${lab?`<small class="cap-acc">${lab}</small>`:''}${!e.pair?`<button type="button" class="cap-alt" data-capask="${esc(e.id)}">نوع تاني؟</button>`:''}
-        ${capDetail===e.id?`<div class="cap-det">${esc(c.text)}${e.pair&&e.i?'<br>'+esc(e.i.text):''}${e.pair?`<button type="button" data-capsplit="${esc(e.id)}">مش تحويل؟ سجّلهم لوحدهم</button>`:''}${!e.pair&&c.pkg?`<label class="cap-cur"><span>عملة عمليات التطبيق ده</span><select data-capcur="${esc(c.pkg)}" aria-label="عملة عمليات التطبيق ده"><option value="">زي ما في الرسالة</option>${CURRENCIES.map(x=>`<option value="${esc(x.id)}"${S.capCurBy[c.pkg]===x.id?' selected':''}>${esc(x.id)} ${esc(curSym(x.id))}</option>`).join('')}</select></label>`:''}${!e.pair?`<button type="button" data-capteach="${esc(c.id)}">الرسالة دي مش مفهومة؟ ابعتها كمثال</button>`:''}${!e.pair&&c.pkg?`<button type="button" data-capblock="${esc(c.id)}">تجاهل كل اللي جاي من «${esc(c.source||'التطبيق ده')}»</button>`:''}</div>`:''}</div>
+        ${capDetail===e.id?`<div class="cap-det">${esc(c.text)}${e.pair&&e.i?'<br>'+esc(e.i.text):''}${e.pair?`<button type="button" data-capsplit="${esc(e.id)}">مش تحويل؟ سجّلهم لوحدهم</button>`:''}${!e.pair&&c.pkg?`<label class="cap-cur"><span>عملة عمليات التطبيق ده</span><select data-capcur="${esc(c.pkg)}" aria-label="عملة عمليات التطبيق ده"><option value="">زي ما في الرسالة</option>${qlCurrencyChoices(S.capCurBy[c.pkg]).map(x=>`<option value="${esc(x.id)}"${S.capCurBy[c.pkg]===x.id?' selected':''}>${esc(x.id)} ${esc(curSym(x.id))}</option>`).join('')}</select></label>`:''}${!e.pair?`<button type="button" data-capteach="${esc(c.id)}">الرسالة دي مش مفهومة؟ ابعتها كمثال</button>`:''}${!e.pair&&c.pkg?`<button type="button" data-capblock="${esc(c.id)}">تجاهل كل اللي جاي من «${esc(c.source||'التطبيق ده')}»</button>`:''}</div>`:''}</div>
       <div class="cap-act"><button type="button" class="cap-ok" data-capok="${esc(e.id)}">${btn}</button><button type="button" class="cap-no" data-capno="${esc(e.id)}" aria-label="تجاهل العملية دي">✕</button></div></div>`}).join('')}
     ${view.length>CAP_SHOW?`<button type="button" class="cap-more" data-capmore>${capExpanded?'عرض أقل':'+ '+(view.length-CAP_SHOW)+' كمان'}</button>`:''}</div>`;
 }

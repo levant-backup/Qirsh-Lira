@@ -187,6 +187,15 @@ const payOf=x=>PAY[x.pay]?x.pay:'cash';
 if(!S.fixedLog||typeof S.fixedLog!=='object') S.fixedLog={};
 if(!S.currency) S.currency='SYP';
 const CURRENCIES=[{id:'EGP',s:'ج.م',n:'جنيه مصري'},{id:'SAR',s:'ر.س',n:'ريال سعودي'},{id:'AED',s:'د.إ',n:'درهم إماراتي'},{id:'KWD',s:'د.ك',n:'دينار كويتي'},{id:'QAR',s:'ر.ق',n:'ريال قطري'},{id:'BHD',s:'د.ب',n:'دينار بحريني'},{id:'OMR',s:'ر.ع',n:'ريال عماني'},{id:'JOD',s:'د.أ',n:'دينار أردني'},{id:'DZD',s:'د.ج',n:'دينار جزائري'},{id:'SDG',s:'ج.س',n:'جنيه سوداني'},{id:'USD',s:'$',n:'دولار أمريكي'},{id:'EUR',s:'€',n:'يورو'},{id:'GBP',s:'£',n:'جنيه إسترليني'},{id:'ILS',s:'₪',n:'شيكل'},{id:'TRY',s:'TRY',n:'ليرة تركية'},{id:'SYP',s:'ل.س',n:'ليرة سورية جديدة'},{id:'LBP',s:'LBP',n:'ليرة لبنانية'}];
+// Product currency policy: retain all legacy definitions for parsing, backup and historical records.
+const QL_OTHER_CURRENCIES_ENABLED=false;
+const QL_ACTIVE_CURRENCIES=['SYP','USD','EUR'];
+function qlCurrencyChoices(legacy){
+  if(QL_OTHER_CURRENCIES_ENABLED)return CURRENCIES.slice();
+  const active=QL_ACTIVE_CURRENCIES.map(id=>CURRENCIES.find(c=>c.id===id)).filter(Boolean);
+  const old=CURRENCIES.find(c=>c.id===legacy);
+  return old&&!QL_ACTIVE_CURRENCIES.includes(old.id)?active.concat(old):active;
+}
 const CS=()=>(CURRENCIES.find(c=>c.id===S.currency)||CURRENCIES[0]).s;
 /* Currencies the person adds himself (Settings ▸ بياناتي ▸ عملة تانية): any currency that has a rate in rates.json, so the conversion is real.
    They live in S.curs (codes only) and are pushed into CURRENCIES, so every screen, account and backup sees them like the built-in ones. */

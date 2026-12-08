@@ -97,8 +97,8 @@ function renderMe(){
 function applyCurrency(){document.querySelectorAll('.cur').forEach(e=>e.textContent=CS())}
 function fillCurSelects(){
   const cs=$('#currencySel'); if(!cs) return; const v=cs.value;
-  cs.innerHTML=CURRENCIES.map(c=>`<option value="${esc(c.id)}">${esc(c.n)} (${esc(c.s)})</option>`).join('')+'<option value="__more">＋ عملة تانية…</option>';
-  cs.value=CURRENCIES.some(c=>c.id===v)?v:S.currency;
+  cs.innerHTML=qlCurrencyChoices(S.currency).map(c=>`<option value="${esc(c.id)}">${esc(c.n)} (${esc(c.s)})</option>`) .join('')+(QL_OTHER_CURRENCIES_ENABLED?'<option value="__more">＋ عملة تانية…</option>':'');
+  cs.value=qlCurrencyChoices(S.currency).some(c=>c.id===v)?v:S.currency;
 }
 fillCurSelects();
 /* the "other currency" picker: only currencies that have a real rate in rates.json */
@@ -106,6 +106,7 @@ fillCurSelects();
    like SYP is always there. If no rate is published for it, the person types today's dollar rate (see curAsk). */
 const WORLD_CUR='AED AFN ALL AMD ANG AOA ARS AUD AWG AZN BAM BBD BDT BGN BHD BIF BMD BND BOB BRL BSD BTN BWP BYN BZD CAD CDF CHF CLP CNY COP CRC CUP CVE CZK DJF DKK DOP DZD EGP ERN ETB EUR FJD FKP GBP GEL GHS GIP GMD GNF GTQ GYD HKD HNL HTG HUF IDR ILS INR IQD IRR ISK JMD JOD JPY KES KGS KHR KMF KPW KRW KWD KYD KZT LAK LBP LKR LRD LSL LYD MAD MDL MGA MKD MMK MNT MOP MRU MUR MVR MWK MXN MYR MZN NAD NGN NIO NOK NPR NZD OMR PAB PEN PGK PHP PKR PLN PYG QAR RON RSD RUB RWF SAR SBD SCR SDG SEK SGD SHP SLE SOS SRD SSP STN SVC SYP SZL THB TJS TMT TND TOP TRY TTD TWD TZS UAH UGX USD UYU UZS VES VND VUV WST XAF XCD XCG XOF XPF YER ZAR ZMW ZWG'.split(' ');
 function curPool(){
+  if(!QL_OTHER_CURRENCIES_ENABLED)return [];
   const r=(RT.data&&RT.data.rates)||{};
   return WORLD_CUR.filter(c=>!CUR_SKIP.has(c)&&!CURRENCIES.some(x=>x.id===c))
     .map(c=>({id:c,ar:curNameAr(c),en:curNameEn(c),own:!!RT.data&&!(+r[c]>0)&&!(manRate(c)>0)})).sort((a,b)=>a.ar.localeCompare(b.ar,'ar'));
@@ -117,6 +118,7 @@ function curAddPaint(){
   $('#curAddMsg').textContent= !all.length? 'مفيش عملات تانية متاحة' : !hit.length? 'مفيش عملة بالاسم ده. جرّب الكود (زي TRY) أو اسم تاني' : hit.length>80? 'اكتب أكتر عشان تضيّق القايمة' : '';
 }
 function openCurAdd(){
+  if(!QL_OTHER_CURRENCIES_ENABLED)return;
   $('#curAddQ').value=''; $('#curAddList').innerHTML=''; $('#curAddMsg').textContent='';
   rateFor('USD','EGP'); // loads the saved copy of the rates, if there is one
   openSheetEl('curAddSheet'); curAddPaint();
@@ -168,6 +170,7 @@ function curManPaint(){
 $('#curMan').addEventListener('input',curManPaint);
 function curAsk(to){
   const from=S.currency; if(!to||to===from) return;
+  if(!qlCurrencyChoices(from).some(c=>c.id===to)){$('#currencySel').value=from;return}
   const back=()=>{$('#currencySel').value=S.currency};
   if(!curHasMoney()){S.currency=to;save();applyCurrency();renderAll();toast('العملة بقت '+CUR_NAME(to));return} // nothing to convert yet
   const bl=curSharedBlock();

@@ -14,3 +14,12 @@ console.log('Dashboard action wiring static checks passed');
 assert.match(html,/id="spCreate" disabled/);assert.match(html,/id="spJoin" disabled/);assert.match(html,/disabled id="driveLink"/);assert.match(html,/id="restoreBtn"/);assert.match(html,/id="backupBtn"/);
 const css=read('src-web/css/130-feedback.css');assert.match(css,/html\.fab-awake #fab\{left:max\(18px,calc\(50% - 462px\)\)/);assert.match(css,/#v-expenses\.active\{display:grid/);
 console.log('Offline controls and tablet layout static checks passed');
+
+const vm=require('node:vm'),stateSrc=read('src-web/js/010-state-and-storage.js');
+const currencyBlock=stateSrc.slice(stateSrc.indexOf('const CURRENCIES='),stateSrc.indexOf('const CS='));
+const ctx=vm.createContext({});vm.runInContext(currencyBlock+';globalThis.choices=qlCurrencyChoices;globalThis.catalog=CURRENCIES;',ctx);
+assert.deepEqual(Array.from(ctx.choices().map(c=>c.id)),['SYP','USD','EUR']);
+assert.deepEqual(Array.from(ctx.choices('EGP').map(c=>c.id)),['SYP','USD','EUR','EGP']);
+assert.ok(ctx.catalog.some(c=>c.id==='TRY'));assert.ok(ctx.catalog.some(c=>c.id==='EGP'));
+assert.match(read('src-web/js/110-profile-currency-income-payments.js'),/if\(!QL_OTHER_CURRENCIES_ENABLED\)return \[\]/);
+console.log('Three active currencies and historical currency preservation checks passed');
