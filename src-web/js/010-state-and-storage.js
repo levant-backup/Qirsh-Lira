@@ -23,8 +23,8 @@ const KEY=mbKey(ME.id);
 function mbSave(){lsSet(MKEY,JSON.stringify(MB))}
 /* the member's name in the list follows the name he sets in "أنا" */
 function mbSyncName(){const n=String((S.profile&&S.profile.name)||'').trim().replace(/\s+/g,' ').slice(0,24); if(n&&ME.name!==n){ME.name=n;mbSave()}}
-/* "Maleem-هشام": the start of every backup / export file name */
-function fileTag(){const n=String(ME.name||(S.profile&&S.profile.name)||'').replace(/[\\/:*?"<>|\u0000-\u001f]/g,'').replace(/\s+/g,' ').trim().slice(0,24); return n?'Maleem-'+n:'Maleem'}
+/* "Qirsh-Lira-هشام": the start of every backup / export file name */
+function fileTag(){const n=String(ME.name||(S.profile&&S.profile.name)||'').replace(/[\\/:*?"<>|\u0000-\u001f]/g,'').replace(/\s+/g,' ').trim().slice(0,24); return n?'Qirsh-Lira-'+n:'Qirsh-Lira'}
 
 let S = {expenses:[], budget:0, theme:'system', pin:null, lastBackup:null};
 try{const raw=lsGet(KEY); if(raw){S=Object.assign(S,JSON.parse(raw))}}catch(e){}
