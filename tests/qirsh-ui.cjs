@@ -31,7 +31,17 @@ for(const [p,hash] of [
  ['app/src/main/assets/www/img/qirsh-icon-approved.png','1b2ceecb5e44bf382042defc35a8149d94220b050981cffd947db71b4a669eca']
 ])assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(root,p))).digest('hex'),hash,p);
 assert.match(html,/ql-splash-art"><img src="img\/qirsh-emblem-approved\.png"/);
-assert.match(welcome,/img\/qirsh-emblem-approved\.png/);
+const art=welcome.match(/const artwork=(\[[^\r\n]+\]);/);
+assert.ok(art,'onboarding artwork manifest');
+const artwork=JSON.parse(art[1]);
+assert.deepEqual(artwork,['qirsh-emblem-approved.png','qirsh-intro-expenses.webp','qirsh-intro-goals.webp','qirsh-intro-reports.webp']);
+assert.match(welcome,/artwork\[qlIntroIndex\]/);
+for(const name of artwork){
+ const data=fs.readFileSync(path.join(root,'app/src/main/assets/www/img',name));
+ assert.ok(data.length>1000,name);
+ if(name.endsWith('.webp')){assert.equal(data.toString('ascii',0,4),'RIFF',name);assert.equal(data.toString('ascii',8,12),'WEBP',name);assert.equal(data.readUInt32LE(4)+8,data.length,name);}
+}
+assert.match(css,/#qlIntro \.ql-intro-visual img\{[^}]*opacity:1;filter:none/);
 assert.match(read('app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml'),/@drawable\/qirsh_launcher_approved/);
 console.log('Approved source artwork integrity and integration checks passed');
 
