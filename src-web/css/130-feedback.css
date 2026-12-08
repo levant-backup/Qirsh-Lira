@@ -186,3 +186,56 @@ html.splash-go .ql-splash-art,html.splash-go .ql-splash-art .ql-coin,html.splash
 :root[data-accent="qirsh"]:not([data-style]) .acc-row .ab{font-weight:800}
 :root[data-accent="qirsh"]:not([data-style]) .nav button[aria-current="page"]{color:var(--brand);font-weight:800}
 @media(min-width:760px){:root[data-accent="qirsh"]:not([data-style]) #v-expenses.active{gap:16px}:root[data-accent="qirsh"]:not([data-style]) .ql-quick button{min-height:80px}}
+
+/* QL-UI-001 structural implementation: independent of saved accent presets. */
+#qlIntroLatin{font-size:.76rem;letter-spacing:.18em;font-weight:700;color:#174D35;margin:0 0 10px}
+#qlIntroLatin[hidden]{display:none}
+#qlIntro .ql-tour-actions{display:flex;flex-direction:row;align-items:center;gap:12px}
+#qlIntro .ql-tour-actions #qlIntroNext{flex:1;margin:0}
+#qlIntro .ql-tour-actions #qlIntroSkip{width:auto;min-width:76px;margin:0}
+#qlIntro .ql-tour-actions #qlIntroSkip[hidden],#qlIntro .wl-link[hidden]{display:none}
+#qlIntro .ql-intro-visual{margin-bottom:20px}
+#qlIntro #qlIntroBack,#qlIntro #qlIntroRestore{font-size:.82rem}
+.ql-preview-card #qlPreviewIntro{width:100%;min-height:44px}
+.ql-dashboard{display:contents}
+.ql-overview{display:grid;gap:8px;min-width:0}
+.ql-balance{min-width:0;position:relative;overflow:hidden;padding:15px 16px;border-radius:16px;background:linear-gradient(145deg,#286047,#174D35 75%,#103B29);color:#fff;box-shadow:0 4px 12px #174d3520}
+.ql-balance::before{content:"";position:absolute;inset:auto auto -30px -20px;width:110px;height:110px;border:1px solid #d4b57755;border-radius:50%;background:repeating-linear-gradient(45deg,transparent 0 9px,#d4b57733 9px 10px),repeating-linear-gradient(-45deg,transparent 0 9px,#d4b57733 9px 10px);pointer-events:none}
+.ql-card-label{display:block;font-size:.83rem;font-weight:600;position:relative}
+.ql-balance b{display:block;position:relative;font-size:clamp(1.7rem,7vw,2.4rem);line-height:1.35;overflow-wrap:anywhere}
+.ql-balance small{font-size:.76rem;position:relative}
+.ql-balance b small,.ql-month-pair b small{font-size:.55em;font-weight:600}
+.ql-month-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ql-month-pair>div{border:1px solid var(--line);border-radius:13px;padding:12px;min-width:0}
+.ql-month-pair b{display:block;font-size:clamp(1.05rem,4.7vw,1.35rem);overflow-wrap:anywhere;font-weight:800}
+.ql-income{background:color-mix(in srgb,#287548 9%,var(--surface));color:var(--ok)}
+.ql-expense{background:color-mix(in srgb,#A44732 9%,var(--surface));color:var(--bad)}
+.ql-distribution{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px;box-shadow:var(--shadow);margin:8px 0}
+.ql-dist-head{font-weight:700;font-size:.9rem;margin-bottom:8px}
+.ql-dist-body{display:flex;align-items:center;gap:12px}
+.ql-ring{width:clamp(88px,29vw,126px);aspect-ratio:1;border-radius:50%;background:var(--ql-ring);display:grid;place-items:center;flex:none}
+.ql-ring>div{width:72%;aspect-ratio:1;border-radius:50%;background:var(--surface);display:flex;flex-direction:column;justify-content:center;align-items:center;min-width:0;text-align:center;overflow:hidden}
+.ql-ring b{font-size:.83rem;max-width:95%;overflow-wrap:anywhere}.ql-ring small{font-size:.65rem}
+.ql-legend{min-width:0;flex:1;display:grid;gap:8px}
+.ql-legend>div{display:grid;grid-template-columns:8px minmax(0,1fr) auto;gap:6px;align-items:center;font-size:.77rem}
+.ql-legend i{width:8px;height:8px;border-radius:50%}.ql-legend span{overflow-wrap:anywhere}
+#v-expenses.amt-hidden .ql-private{visibility:hidden}
+#v-expenses .ql-overview{order:0}
+#v-expenses .ql-quick{margin-block:10px}
+#v-expenses>#hero{margin-top:10px}
+#v-expenses .ql-quick button[data-ql-action="expense"]{order:-8}
+#v-expenses .ql-quick button[data-ql-action="income"]{order:-7}
+#v-expenses .ql-quick button[data-ql-action="transfer"]{order:-6}
+#v-expenses .ql-quick button[data-ql-action="saving"]{order:-5}
+#accCard>.card-h{background:linear-gradient(145deg,#286047,#174D35);color:white;border-radius:14px;padding:15px;margin-bottom:12px;flex-wrap:wrap}
+#accCard>.card-h #accTotal{color:white;font-size:1.25rem}
+#accList .acc-row,#savList .acc-row{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:12px;margin:7px 0}
+#addAcc{background:#174D35;color:white;border:0;min-height:46px}
+#sheet .sheet-head{background:#A44732;color:white;border-radius:12px;padding:10px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+#sheet .sheet-head h2{color:white}
+#sheet .sheet-head .head-pills{position:static;flex-wrap:wrap;max-width:100%}
+#inTitle{background:#174D35;color:white;padding:12px;border-radius:12px}
+:is(#amountBox,#inAmtBox){background:var(--surface);border:1px solid var(--line);border-radius:14px}
+:is(#saveBtn,#inSave){background:#174D35;color:white;border-radius:12px;min-height:46px}
+@media(min-width:760px){#v-expenses .ql-overview,#v-expenses .ql-distribution{grid-column:1/-1} .ql-overview{grid-template-columns:1fr 1fr}.ql-month-pair{align-items:stretch}.ql-dist-body{gap:20px}.ql-ring{width:140px}}
+@media(min-width:1000px){.app{max-width:none;margin-inline-start:155px;margin-inline-end:0;width:calc(100% - 155px)}.nav{inset-inline-start:0;inset-inline-end:auto;top:0;bottom:0;width:155px;border-top:0;border-inline-end:1px solid var(--line);padding:16px 8px;box-sizing:border-box}.nav-in{flex-direction:column;align-items:stretch;gap:9px}.nav-in>button{flex:none;min-height:50px;flex-direction:row;justify-content:flex-start;gap:8px;text-align:start}.nav-in::before{content:"";display:block;width:94px;height:100px;margin:8px auto 15px;background:url(img/qirsh-emblem-approved.png) center/contain no-repeat}.nav-in>button[aria-current="page"]{background:color-mix(in srgb,var(--brand) 13%,var(--surface));border-radius:12px}}

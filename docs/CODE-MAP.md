@@ -9,7 +9,7 @@
 | `001-error-log.js` | 37 | Local error log: catches script errors, unhandled promises and console.error(Error) into a small cleaned list on the phone (errLog / errReport); outside the app data and the backups. |
 | `010-state-and-storage.js` | 555 | Storage and the state S: persistence, member keys, save(); the translation engine (trText / TX / trNode) and language; payment methods; the currency table and custom currencies. |
 | `020-theme-and-toast.js` | 121 | Theme / palette / font, toast messages, the list row of an expense. |
-| `030-home.js` | 179 | Home (expenses) screen helpers: pay periods (periodOf, daysLeft), forecast and daily allowance, the eye toggle, closing a period, renderHome. |
+| `030-home.js` | 192 | Home (expenses) screen helpers: pay periods (periodOf, daysLeft), forecast and daily allowance, the eye toggle, closing a period, renderHome. |
 | `031-reports.js` | 121 | Reports screen, report periods and the category detail. |
 | `032-search.js` | 134 | Search over every movement and its filters. |
 | `040-navigation-and-sheets.js` | 201 | Settings render, renderAll, tab navigation (go), the amount box with its calculator, category grid, note suggestions. |
@@ -34,7 +34,7 @@
 | `111-syria-pilot.js` | 11 | — |
 | `120-google-drive-updates-reminder.js` | 320 | Google Drive backup and restore (driveCall, restore sheet), app updates (check / download), the developer message and the periodic support reminder (nudge). |
 | `130-fixed-planned-goals-photo.js` | 187 | Recurring (fixed) expenses with their schedule rules, planned expenses, goals, profile photo. |
-| `140-native-sync-effects-welcome.js` | 149 | Syncing reminders / widget with Android, press pulse and vibration, welcome screen. |
+| `140-native-sync-effects-welcome.js` | 151 | Syncing reminders / widget with Android, press pulse and vibration, welcome screen. |
 | `150-shared-space.js` | 643 | The shared space (Firebase Firestore): create / join / approve, sharing choices, shared records. |
 | `160-receipts.js` | 217 | Receipt photos (IndexedDB) and OCR. |
 | `170-bank-notification-capture.js` | 326 | Payments captured from bank notifications: matching, review, refunds, InstaPay fee. |

@@ -234,6 +234,8 @@ class MainActivity : AppCompatActivity() {
         web.settings.apply {
             javaScriptEnabled = true
             domStorageEnabled = true
+            // Bundled assets must reflect the installed APK, without touching DOM storage.
+            cacheMode = android.webkit.WebSettings.LOAD_NO_CACHE
             allowFileAccess = false
             allowContentAccess = false
             textZoom = 100
