@@ -1,7 +1,7 @@
 name: Web regression tests
 on:
   push:
-    branches: [main]
+    branches: [main, qirsh-lira-v0.2]
   pull_request:
   workflow_dispatch:
 permissions:
@@ -16,6 +16,8 @@ jobs:
           node-version: '22'
       - run: npm install --prefix tests --ignore-scripts
       - run: node tools/build-www.cjs --check
+      - run: node tests/syria-pilot.cjs
+      - run: node tests/qirsh-ui.cjs
       - run: node tools/code-map.cjs --check
       - run: node tools/build-locales.cjs --check
       - run: npx --prefix tests playwright install --with-deps chromium

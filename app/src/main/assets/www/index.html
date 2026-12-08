@@ -6,7 +6,7 @@
 <title>قرش وليرة</title>
 <script>/* hide the page until the app script has decided what to show (lock / welcome); 3s safety net.
    Cold start: the opening animation, once per app session (not after switching member), never with reduced motion. */(function(){var r=document.documentElement;r.classList.add('booting');setTimeout(function(){r.classList.remove('booting')},3000);try{var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(!rm&&!sessionStorage.getItem('maleem.splashed')){sessionStorage.setItem('maleem.splashed','1');r.classList.add('splash-on');setTimeout(function(){r.classList.remove('splash-on')},8000)}}catch(e){}})()</script>
-<link rel="icon" href="img/maleem-logo.png">
+<link rel="icon" href="img/qirsh-emblem.svg" type="image/svg+xml">
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 html.booting body{visibility:hidden}
@@ -1644,6 +1644,55 @@ html.splash-go .ql-splash-art,html.splash-go .ql-splash-art .ql-coin,html.splash
 #v-expenses.amt-hidden #availableValue{filter:blur(9px);user-select:none;pointer-events:none}
 @media(max-width:340px){.ql-quick{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:760px){.ql-quick{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.ql-quick button{min-height:78px}}
+
+/* Stage 04: advanced finance. Preserve amount semantics, all controls and category colors. */
+:root[data-accent="qirsh"]:not([data-style]):not([data-look]) .os.in{background:linear-gradient(145deg,#34564B,#234438)}
+:root[data-accent="qirsh"]:not([data-style]):not([data-look]) .os.out{background:linear-gradient(145deg,#A64E40,#803C31)}
+:root[data-accent="qirsh"]:not([data-style]):not([data-look]) :is(.dc,.gc,.gsum,.goal,.upc){border-radius:16px;box-shadow:var(--shadow)}
+:root[data-accent="qirsh"]:not([data-style]):not([data-look]) .goal{background:var(--surface)}
+:root[data-accent="qirsh"]:not([data-style]):not([data-look]) :is(.goal .tile,.gc .gh .tile,.ur .ui){background:color-mix(in srgb,var(--gold) 18%,var(--surface))}
+:root[data-accent="qirsh"]:not([data-style]):not([data-look]) .md.paid{background:var(--brand);color:var(--brand-ink)}
+:root[data-accent="qirsh"]:not([data-style]):not([data-look]) .md.cur:not(.paid){border-color:var(--brand);color:var(--ink);--pc:var(--brand)}
+:is(.os b,.dc .amt,.gc .gstat,.goal .gbot,.gsum-g b,.mm b,.ur .ua){font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.dc .arow{flex-wrap:wrap}.goal .gbot{flex-wrap:wrap;gap:8px}
+.gsum-g{grid-template-columns:repeat(3,minmax(0,1fr))}
+#v-reports .card{min-width:0}
+#v-reports .chart-wrap{max-width:100%}
+@media(max-width:380px){.ob-sum{gap:6px}.os{padding:11px}.gsum-g{gap:6px}.mm-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.mm{padding:7px}.mm b{overflow-wrap:anywhere}}
+/* Stage 05: settings and privacy. No change to PIN, biometric or backup implementation. */
+.ql-deferred{padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--surface-2);margin-bottom:14px}
+.ql-deferred p{margin:6px 0 0;font-size:.9rem;color:var(--muted)}
+#qlDriveNotice{margin-top:10px}
+:root[data-accent="qirsh"]:not([data-style]):not([data-look]) .set-item .si{background:color-mix(in srgb,var(--gold) 22%,var(--surface));color:var(--ink)}
+:root[data-accent="qirsh"]:not([data-style]):not([data-look]) :is(.font-opt,.look-opt,.sty){border-radius:12px}
+:root[data-accent="qirsh"]:not([data-style]):not([data-look]) :is(.lock,.mb-pick) .logo{background:var(--surface-2)}
+.set-item .st small{white-space:normal;overflow-wrap:anywhere}
+#v-settings :is(.font-opt,.look-opt,.sty) :is(.fo-n,.sty-n){white-space:normal;overflow-wrap:anywhere}
+#v-settings :is(.set-row,.set-item) .txt{min-width:0;overflow-wrap:anywhere}
+/* Stage 06: wide and narrow layouts. Preserve native safe-area and sheet interactions. */
+@media(min-width:760px){
+  .app,.nav-in{max-width:960px}
+  html #fab{left:max(-31px,calc(50% - 511px))}
+  html #micFab{left:max(-24px,calc(50% - 504px))}
+  html.fab-awake #fab{left:max(18px,calc(50% - 462px))}
+  html.fab-awake #micFab{left:max(25px,calc(50% - 455px))}
+  #v-expenses.active{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+  #v-expenses>:is(.topbar,.ql-quick,#todayBlock){grid-column:1/-1}
+  #v-expenses>#hero{grid-column:1/-1}
+  #v-expenses>.topbar{margin-bottom:4px}
+  #v-expenses>:is(#sumBox,#capBox,#closeCard,#upcoming,#limBox):empty{display:none}
+  #v-expenses>.ql-quick{margin:0}
+  #v-expenses .home-chips{grid-column:1/-1}
+  #v-expenses #availableBalance{grid-column:1/-1;margin:0}
+  #v-expenses :is(#upcoming,#sumBox,#capBox,#limBox,#closeCard){min-width:0}
+  #v-expenses :is(#upcoming,#sumBox,#capBox,#limBox,#closeCard)>.upc{margin-top:0}
+  #v-expenses #todayBlock{min-width:0}
+  #obDebts:not([hidden]),#obGams:not([hidden]),#obInsts:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+  :is(#obDebts,#obGams,#obInsts)>:is(.empty,.gsum,.section-h,.card,button,h3,p){grid-column:1/-1}
+  .sheet{max-width:600px}
+}
+@media(max-width:359px){.ql-quick{gap:6px}.ql-quick button{min-height:64px}.sheet-actions.has-del{grid-template-columns:1fr 1fr}.sheet-actions.has-del>.sheet-del{grid-column:1/-1}.field{min-width:0}.pay-row{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){.pbar>i,.md.cur:not(.paid){animation:none;transition:none}}
 </style>
 </head>
 <body>
@@ -2188,10 +2237,11 @@ html.splash-go .ql-splash-art,html.splash-go .ql-splash-art .ql-coin,html.splash
     <div class="set-page" data-page="space" hidden>
     <div class="topbar set-top"><button class="back" type="button" data-set-back aria-label="رجوع"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button><h1>المساحة المشتركة</h1></div>
     <div class="card" id="spaceCard">
+      <div class="ql-deferred" id="qlSpaceNotice" data-notr><strong>المساحة العائلية — لاحقاً</strong><p>هذه الخدمة غير متاحة في النسخة الحالية. بياناتك الشخصية تبقى على جهازك؛ لن تتم مشاركة أي بيانات.</p></div>
       <div class="card-h"><h3>مساحة مشتركة</h3><span class="hint" id="spStatus"></span></div>
       <div id="spOff">
         <p class="hint">أنشئ مساحة أو انضم بكود. تقدر تختار أنواع البيانات اللي توافق على مشاركتها.</p>
-        <div class="sp-row" style="margin-top:12px"><button class="btn primary" id="spCreate" aria-expanded="false" aria-controls="spPanel">إنشاء مساحة</button><button class="btn" id="spJoin" aria-expanded="false" aria-controls="spPanel">انضمام بكود</button></div>
+        <div class="sp-row" style="margin-top:12px"><button class="btn primary" id="spCreate" disabled aria-expanded="false" aria-controls="spPanel">إنشاء مساحة</button><button class="btn" id="spJoin" disabled aria-expanded="false" aria-controls="spPanel">انضمام بكود</button></div>
         <div class="sp-panel" id="spPanel" hidden>
           <div id="spCodeWrap" class="sp-code-wrap" hidden>
             <label class="wl-lab" for="spCodeIn">كود المساحة</label>
@@ -2241,7 +2291,7 @@ html.splash-go .ql-splash-art,html.splash-go .ql-splash-art .ql-coin,html.splash
       <p class="hint">نسخة المساحة المشتركة بتحفظ هوية دخولك. احتفظ بيها لنفسك، ويفضل تشفيرها بكلمة سر.</p>
       <div class="set-row" id="bkEncRow" style="margin-top:12px"><div class="txt">تشفير النسخ بكلمة سر<small id="bkEncSub"></small></div><button type="button" class="time-chip" id="bkEncChip" aria-label="تشفير النسخ الاحتياطي بكلمة سر">شغّله</button></div>
       <div id="bkAuto" hidden>
-        <div id="driveOff"><button class="btn primary" id="driveLink" style="width:100%;margin-top:10px">ربط Google Drive</button></div>
+        <div id="driveOff"><p class="hint" id="qlDriveNotice" data-notr>الربط السحابي مؤجل. النسخ الاحتياطي المحلي متاح.</p><button class="btn primary" disabled id="driveLink" style="width:100%;margin-top:10px">ربط Google Drive</button></div>
         <div id="driveOn" hidden>
           <div class="set-row" style="margin-top:10px"><div class="txt">مربوط بحساب<small id="driveEmail" dir="ltr"></small></div><button type="button" class="linkbtn" id="driveUnlink" style="padding:0">فك الربط</button></div>
         </div>
@@ -2759,7 +2809,7 @@ html.splash-go .ql-splash-art,html.splash-go .ql-splash-art .ql-coin,html.splash
 </div>
 
 <div class="upd-lock" id="updLock" hidden role="dialog" aria-modal="true" aria-labelledby="updLockTitle">
-  <div class="logo"><img src="img/maleem-logo.png" alt=""></div>
+  <div class="logo"><img src="img/qirsh-emblem.svg" alt=""></div>
   <h2 id="updLockTitle">لازم تحدّث مليم</h2>
   <p id="updLockSub">النسخة اللي عندك محتاجة تتحدّث عشان تكمّل استخدام التطبيق.</p>
   <div class="upd-notes" id="updLockNotes"></div>
@@ -2994,8 +3044,8 @@ html.splash-go .ql-splash-art,html.splash-go .ql-splash-art .ql-coin,html.splash
 </div>
 
 <div class="lock" id="lock">
-  <div class="logo"><img src="img/maleem-logo.png" alt=""></div>
-  <h2 id="lockName">مليم</h2>
+  <div class="logo"><img src="img/qirsh-emblem.svg" alt=""></div>
+  <h2 id="lockName">قرش وليرة</h2>
   <p id="lockMsg" aria-live="polite">اكتب الرقم السري</p>
   <div class="dots" id="lockDots"><i></i><i></i><i></i><i></i></div>
   <div class="keypad" id="lockPad" dir="ltr"></div>
@@ -3009,7 +3059,7 @@ html.splash-go .ql-splash-art,html.splash-go .ql-splash-art .ql-coin,html.splash
 
 <!-- Member picker (more than one member on this phone) -->
 <div class="lock mb-pick" id="mbPick" role="dialog" aria-modal="true" aria-labelledby="mbPickTitle">
-  <div class="logo"><img src="img/maleem-logo.png" alt=""></div>
+  <div class="logo"><img src="img/qirsh-emblem.svg" alt=""></div>
   <h2 id="mbPickTitle">مين بيستخدم مليم؟</h2>
   <p>اختار اسمك</p>
   <div class="mb-pick-list" id="mbPickList"></div>
@@ -6645,7 +6695,7 @@ var splashQ=[];
 function afterSplash(fn){ if(document.documentElement.classList.contains('splash-on')) splashQ.push(fn); else fn() }
 function lockPaintKind(){const T=lkS(), pass=T.lockKind==='pass', nm=LK?LK.name:ME.name;
   $('#lockDots').hidden=pass; $('#lockPad').hidden=pass; $('#lockPassBox').hidden=!pass;
-  $('#lockName').textContent=MB.list.length>1&&nm?nm:'مليم'; $('#lockSwitch').hidden=MB.list.length<2;
+  $('#lockName').textContent=MB.list.length>1&&nm?nm:(LANG==='en'?'Qirsh & Lira':'قرش وليرة'); $('#lockSwitch').hidden=MB.list.length<2;
   $('#bioBtn').hidden=!(AB&&T.bio&&lkHas(T))}
 async function lockPassTry(){
   if(lockBusy) return; if(pinWait()){lockMsgPaint();shake($('#lockPassBox'));return}
@@ -6807,7 +6857,7 @@ function renderSetHome(){
   setSub('alerts',()=>S.remind?'التذكير اليومي '+fmtRemAt(S.remindAt):'التذكير اليومي مقفول');
   setSub('capture',()=>capState().on?'شغال':'مقفول');
   setSub('widget',()=>S.wgHide?'المبالغ مخفية في الويدجت':'ويدجت للشاشة الرئيسية وبلاطة الصوت');
-  setSub('space',()=>S.space?'متصلة · الكود '+spFmt(S.space.code):(S.spaceRequest&&S.spaceRequest.status==='pending')?'طلب انضمام مستني الموافقة':'مش مفعّلة');
+  setSub('space',()=>LANG==='en'?'Not available in this release':'متاحة في إصدار لاحق');
   setSub('backup',()=>{
     if(!AB) return S.lastBackup?'آخر نسخة '+shortDate(S.lastBackup):'لسه معملتش نسخة';
     if(S.drive) return S.driveFails?'⚠️ آخر رفع على Drive فشل':S.lastDriveBk?'Drive ✓ · آخر نسخة '+shortDate(S.lastDriveBk):'Drive مربوط';
@@ -6856,6 +6906,13 @@ $('#setResList').onclick=e=>{const b=e.target.closest('[data-set-hit]'); if(!b) 
   const t=el.closest('.set-row')||el; setTimeout(()=>{t.scrollIntoView({behavior:'smooth',block:'center'}); t.classList.remove('set-flash'); void t.offsetWidth; t.classList.add('set-flash')},260);
 };
 
+
+/* Offline pilot notices; keep the original cloud code for a later opt-in release. */
+if(LANG==='en'){
+  $('#qlSpaceNotice strong').textContent='Family space — later';
+  $('#qlSpaceNotice p').textContent='This service is not available in this release. Your personal data stays on your device; no data will be shared.';
+  $('#qlDriveNotice').textContent='Cloud linking is deferred. Local backup is available.';
+}
 /* Exports */
 let downloads=null;
 const mimeOf=n=>n.endsWith('.pdf')?'application/pdf':n.endsWith('.xlsx')?'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet':'application/json';

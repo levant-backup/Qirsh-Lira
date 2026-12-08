@@ -20,7 +20,7 @@
 | `070-voice-entry.js` | 491 | Voice entry: spoken numbers, dates, category guess, debt / gam'eya / installment phrases. |
 | `080-settings-controls-and-alerts.js` | 281 | Settings controls, widgets and the Quick Settings tile, budget alerts, daily reminder time, low-balance alerts. |
 | `081-lock-and-members.js` | 241 | PIN / password / fingerprint lock and the local members list. |
-| `082-settings-pages.js` | 86 | Settings home list, one page per section, and the settings search. |
+| `082-settings-pages.js` | 93 | Settings home list, one page per section, and the settings search. |
 | `090-exports-and-cloud-backup.js` | 348 | Exports (Excel / PDF), file saving, the yearly report, backup file writing and restoring (applyBackup). |
 | `091-import-from-files.js` | 403 | Importing expenses from Excel / CSV / PDF, category guess and the review sheet. |
 | `092-categories.js` | 197 | Category management. |

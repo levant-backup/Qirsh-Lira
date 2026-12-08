@@ -10,3 +10,7 @@ assert.equal((html.match(/data-ql-action="/g)||[]).length,8);
 const quick=read('src-web/js/040-navigation-and-sheets.js');
 for(const f of ['openSheet','openInSheet','openTrSheet','meGo']) assert.ok(quick.includes(f+'('));
 console.log('Dashboard action wiring static checks passed');
+
+assert.match(html,/id="spCreate" disabled/);assert.match(html,/id="spJoin" disabled/);assert.match(html,/disabled id="driveLink"/);assert.match(html,/id="restoreBtn"/);assert.match(html,/id="backupBtn"/);
+const css=read('src-web/css/130-feedback.css');assert.match(css,/html\.fab-awake #fab\{left:max\(18px,calc\(50% - 462px\)\)/);assert.match(css,/#v-expenses\.active\{display:grid/);
+console.log('Offline controls and tablet layout static checks passed');

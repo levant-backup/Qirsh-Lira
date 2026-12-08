@@ -100,3 +100,52 @@ html.splash-go .ql-splash-art,html.splash-go .ql-splash-art .ql-coin,html.splash
 #v-expenses.amt-hidden #availableValue{filter:blur(9px);user-select:none;pointer-events:none}
 @media(max-width:340px){.ql-quick{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:760px){.ql-quick{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.ql-quick button{min-height:78px}}
+
+/* Stage 04: advanced finance. Preserve amount semantics, all controls and category colors. */
+:root[data-accent="qirsh"]:not([data-style]):not([data-look]) .os.in{background:linear-gradient(145deg,#34564B,#234438)}
+:root[data-accent="qirsh"]:not([data-style]):not([data-look]) .os.out{background:linear-gradient(145deg,#A64E40,#803C31)}
+:root[data-accent="qirsh"]:not([data-style]):not([data-look]) :is(.dc,.gc,.gsum,.goal,.upc){border-radius:16px;box-shadow:var(--shadow)}
+:root[data-accent="qirsh"]:not([data-style]):not([data-look]) .goal{background:var(--surface)}
+:root[data-accent="qirsh"]:not([data-style]):not([data-look]) :is(.goal .tile,.gc .gh .tile,.ur .ui){background:color-mix(in srgb,var(--gold) 18%,var(--surface))}
+:root[data-accent="qirsh"]:not([data-style]):not([data-look]) .md.paid{background:var(--brand);color:var(--brand-ink)}
+:root[data-accent="qirsh"]:not([data-style]):not([data-look]) .md.cur:not(.paid){border-color:var(--brand);color:var(--ink);--pc:var(--brand)}
+:is(.os b,.dc .amt,.gc .gstat,.goal .gbot,.gsum-g b,.mm b,.ur .ua){font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.dc .arow{flex-wrap:wrap}.goal .gbot{flex-wrap:wrap;gap:8px}
+.gsum-g{grid-template-columns:repeat(3,minmax(0,1fr))}
+#v-reports .card{min-width:0}
+#v-reports .chart-wrap{max-width:100%}
+@media(max-width:380px){.ob-sum{gap:6px}.os{padding:11px}.gsum-g{gap:6px}.mm-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.mm{padding:7px}.mm b{overflow-wrap:anywhere}}
+/* Stage 05: settings and privacy. No change to PIN, biometric or backup implementation. */
+.ql-deferred{padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--surface-2);margin-bottom:14px}
+.ql-deferred p{margin:6px 0 0;font-size:.9rem;color:var(--muted)}
+#qlDriveNotice{margin-top:10px}
+:root[data-accent="qirsh"]:not([data-style]):not([data-look]) .set-item .si{background:color-mix(in srgb,var(--gold) 22%,var(--surface));color:var(--ink)}
+:root[data-accent="qirsh"]:not([data-style]):not([data-look]) :is(.font-opt,.look-opt,.sty){border-radius:12px}
+:root[data-accent="qirsh"]:not([data-style]):not([data-look]) :is(.lock,.mb-pick) .logo{background:var(--surface-2)}
+.set-item .st small{white-space:normal;overflow-wrap:anywhere}
+#v-settings :is(.font-opt,.look-opt,.sty) :is(.fo-n,.sty-n){white-space:normal;overflow-wrap:anywhere}
+#v-settings :is(.set-row,.set-item) .txt{min-width:0;overflow-wrap:anywhere}
+/* Stage 06: wide and narrow layouts. Preserve native safe-area and sheet interactions. */
+@media(min-width:760px){
+  .app,.nav-in{max-width:960px}
+  html #fab{left:max(-31px,calc(50% - 511px))}
+  html #micFab{left:max(-24px,calc(50% - 504px))}
+  html.fab-awake #fab{left:max(18px,calc(50% - 462px))}
+  html.fab-awake #micFab{left:max(25px,calc(50% - 455px))}
+  #v-expenses.active{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+  #v-expenses>:is(.topbar,.ql-quick,#todayBlock){grid-column:1/-1}
+  #v-expenses>#hero{grid-column:1/-1}
+  #v-expenses>.topbar{margin-bottom:4px}
+  #v-expenses>:is(#sumBox,#capBox,#closeCard,#upcoming,#limBox):empty{display:none}
+  #v-expenses>.ql-quick{margin:0}
+  #v-expenses .home-chips{grid-column:1/-1}
+  #v-expenses #availableBalance{grid-column:1/-1;margin:0}
+  #v-expenses :is(#upcoming,#sumBox,#capBox,#limBox,#closeCard){min-width:0}
+  #v-expenses :is(#upcoming,#sumBox,#capBox,#limBox,#closeCard)>.upc{margin-top:0}
+  #v-expenses #todayBlock{min-width:0}
+  #obDebts:not([hidden]),#obGams:not([hidden]),#obInsts:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+  :is(#obDebts,#obGams,#obInsts)>:is(.empty,.gsum,.section-h,.card,button,h3,p){grid-column:1/-1}
+  .sheet{max-width:600px}
+}
+@media(max-width:359px){.ql-quick{gap:6px}.ql-quick button{min-height:64px}.sheet-actions.has-del{grid-template-columns:1fr 1fr}.sheet-actions.has-del>.sheet-del{grid-column:1/-1}.field{min-width:0}.pay-row{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){.pbar>i,.md.cur:not(.paid){animation:none;transition:none}}

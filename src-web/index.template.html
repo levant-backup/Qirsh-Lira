@@ -6,7 +6,7 @@
 <title>قرش وليرة</title>
 <script>/* hide the page until the app script has decided what to show (lock / welcome); 3s safety net.
    Cold start: the opening animation, once per app session (not after switching member), never with reduced motion. */(function(){var r=document.documentElement;r.classList.add('booting');setTimeout(function(){r.classList.remove('booting')},3000);try{var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(!rm&&!sessionStorage.getItem('maleem.splashed')){sessionStorage.setItem('maleem.splashed','1');r.classList.add('splash-on');setTimeout(function(){r.classList.remove('splash-on')},8000)}}catch(e){}})()</script>
-<link rel="icon" href="img/maleem-logo.png">
+<link rel="icon" href="img/qirsh-emblem.svg" type="image/svg+xml">
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 @@CSS@@
@@ -554,10 +554,11 @@
     <div class="set-page" data-page="space" hidden>
     <div class="topbar set-top"><button class="back" type="button" data-set-back aria-label="رجوع"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button><h1>المساحة المشتركة</h1></div>
     <div class="card" id="spaceCard">
+      <div class="ql-deferred" id="qlSpaceNotice" data-notr><strong>المساحة العائلية — لاحقاً</strong><p>هذه الخدمة غير متاحة في النسخة الحالية. بياناتك الشخصية تبقى على جهازك؛ لن تتم مشاركة أي بيانات.</p></div>
       <div class="card-h"><h3>مساحة مشتركة</h3><span class="hint" id="spStatus"></span></div>
       <div id="spOff">
         <p class="hint">أنشئ مساحة أو انضم بكود. تقدر تختار أنواع البيانات اللي توافق على مشاركتها.</p>
-        <div class="sp-row" style="margin-top:12px"><button class="btn primary" id="spCreate" aria-expanded="false" aria-controls="spPanel">إنشاء مساحة</button><button class="btn" id="spJoin" aria-expanded="false" aria-controls="spPanel">انضمام بكود</button></div>
+        <div class="sp-row" style="margin-top:12px"><button class="btn primary" id="spCreate" disabled aria-expanded="false" aria-controls="spPanel">إنشاء مساحة</button><button class="btn" id="spJoin" disabled aria-expanded="false" aria-controls="spPanel">انضمام بكود</button></div>
         <div class="sp-panel" id="spPanel" hidden>
           <div id="spCodeWrap" class="sp-code-wrap" hidden>
             <label class="wl-lab" for="spCodeIn">كود المساحة</label>
@@ -607,7 +608,7 @@
       <p class="hint">نسخة المساحة المشتركة بتحفظ هوية دخولك. احتفظ بيها لنفسك، ويفضل تشفيرها بكلمة سر.</p>
       <div class="set-row" id="bkEncRow" style="margin-top:12px"><div class="txt">تشفير النسخ بكلمة سر<small id="bkEncSub"></small></div><button type="button" class="time-chip" id="bkEncChip" aria-label="تشفير النسخ الاحتياطي بكلمة سر">شغّله</button></div>
       <div id="bkAuto" hidden>
-        <div id="driveOff"><button class="btn primary" id="driveLink" style="width:100%;margin-top:10px">ربط Google Drive</button></div>
+        <div id="driveOff"><p class="hint" id="qlDriveNotice" data-notr>الربط السحابي مؤجل. النسخ الاحتياطي المحلي متاح.</p><button class="btn primary" disabled id="driveLink" style="width:100%;margin-top:10px">ربط Google Drive</button></div>
         <div id="driveOn" hidden>
           <div class="set-row" style="margin-top:10px"><div class="txt">مربوط بحساب<small id="driveEmail" dir="ltr"></small></div><button type="button" class="linkbtn" id="driveUnlink" style="padding:0">فك الربط</button></div>
         </div>
@@ -1125,7 +1126,7 @@
 </div>
 
 <div class="upd-lock" id="updLock" hidden role="dialog" aria-modal="true" aria-labelledby="updLockTitle">
-  <div class="logo"><img src="img/maleem-logo.png" alt=""></div>
+  <div class="logo"><img src="img/qirsh-emblem.svg" alt=""></div>
   <h2 id="updLockTitle">لازم تحدّث مليم</h2>
   <p id="updLockSub">النسخة اللي عندك محتاجة تتحدّث عشان تكمّل استخدام التطبيق.</p>
   <div class="upd-notes" id="updLockNotes"></div>
@@ -1360,8 +1361,8 @@
 </div>
 
 <div class="lock" id="lock">
-  <div class="logo"><img src="img/maleem-logo.png" alt=""></div>
-  <h2 id="lockName">مليم</h2>
+  <div class="logo"><img src="img/qirsh-emblem.svg" alt=""></div>
+  <h2 id="lockName">قرش وليرة</h2>
   <p id="lockMsg" aria-live="polite">اكتب الرقم السري</p>
   <div class="dots" id="lockDots"><i></i><i></i><i></i><i></i></div>
   <div class="keypad" id="lockPad" dir="ltr"></div>
@@ -1375,7 +1376,7 @@
 
 <!-- Member picker (more than one member on this phone) -->
 <div class="lock mb-pick" id="mbPick" role="dialog" aria-modal="true" aria-labelledby="mbPickTitle">
-  <div class="logo"><img src="img/maleem-logo.png" alt=""></div>
+  <div class="logo"><img src="img/qirsh-emblem.svg" alt=""></div>
   <h2 id="mbPickTitle">مين بيستخدم مليم؟</h2>
   <p>اختار اسمك</p>
   <div class="mb-pick-list" id="mbPickList"></div>

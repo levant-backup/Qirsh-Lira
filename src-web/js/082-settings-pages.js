@@ -35,7 +35,7 @@ function renderSetHome(){
   setSub('alerts',()=>S.remind?'التذكير اليومي '+fmtRemAt(S.remindAt):'التذكير اليومي مقفول');
   setSub('capture',()=>capState().on?'شغال':'مقفول');
   setSub('widget',()=>S.wgHide?'المبالغ مخفية في الويدجت':'ويدجت للشاشة الرئيسية وبلاطة الصوت');
-  setSub('space',()=>S.space?'متصلة · الكود '+spFmt(S.space.code):(S.spaceRequest&&S.spaceRequest.status==='pending')?'طلب انضمام مستني الموافقة':'مش مفعّلة');
+  setSub('space',()=>LANG==='en'?'Not available in this release':'متاحة في إصدار لاحق');
   setSub('backup',()=>{
     if(!AB) return S.lastBackup?'آخر نسخة '+shortDate(S.lastBackup):'لسه معملتش نسخة';
     if(S.drive) return S.driveFails?'⚠️ آخر رفع على Drive فشل':S.lastDriveBk?'Drive ✓ · آخر نسخة '+shortDate(S.lastDriveBk):'Drive مربوط';
@@ -84,3 +84,10 @@ $('#setResList').onclick=e=>{const b=e.target.closest('[data-set-hit]'); if(!b) 
   const t=el.closest('.set-row')||el; setTimeout(()=>{t.scrollIntoView({behavior:'smooth',block:'center'}); t.classList.remove('set-flash'); void t.offsetWidth; t.classList.add('set-flash')},260);
 };
 
+
+/* Offline pilot notices; keep the original cloud code for a later opt-in release. */
+if(LANG==='en'){
+  $('#qlSpaceNotice strong').textContent='Family space — later';
+  $('#qlSpaceNotice p').textContent='This service is not available in this release. Your personal data stays on your device; no data will be shared.';
+  $('#qlDriveNotice').textContent='Cloud linking is deferred. Local backup is available.';
+}
