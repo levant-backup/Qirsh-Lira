@@ -85,6 +85,7 @@ function capLabel(e,pl){
 }
 function renderCaps(){
   const box=$('#capBox'), q=S.capQ||[];
+  if(!QL_BANK_CAPTURE_ENABLED){box.innerHTML='';return}
   if(!q.length){box.innerHTML='';return}
   const view=capView(), list=capExpanded? view : view.slice(0,CAP_SHOW);
   box.innerHTML=`<div class="upc cap"><div class="upc-h"><b>💳 عمليات لقطناها (${q.length})</b><button type="button" data-capall>تجاهل الكل</button></div>
@@ -107,12 +108,14 @@ const ipFeeOf=a=>r2(Math.min(S.ipFee.max,Math.max(S.ipFee.min,a*S.ipFee.pct/100)
    the message does not already talk about a fee (then it is probably the fee itself, or the amount already includes it) */
 function capFeeIncluded(c){return /رسوم|عمولة|عموله|مصاريف الخدمة|\bfees?\b|\bcharges?\b/i.test(capDigits((c.text||'')+' '+(c.merchant||'')))}
 function capIpFee(c){
+  if(!QL_BANK_CAPTURE_ENABLED)return 0;
   if(!S.ipFee.on||S.currency!=='EGP'||c.dir!=='out'||c.method!=='instapay') return 0;
   if(capCurrency(c)!=='EGP') return 0;
   if(/رسوم|عمولة|عموله|مصاريف الخدمة|\bfees?\b|\bcharges?\b/i.test(capDigits((c.text||'')+' '+(c.merchant||'')))) return 0;
   return ipFeeOf(c.amount);
 }
 function capConfirm(e){
+  if(!QL_BANK_CAPTURE_ENABLED)return;
   const pl=capPlan(e), c=e.pair?e.o:e.c;
   if(pl.kind==='ask'){ openCapAsk(e,pl); return }
   if(pl.kind==='cashx'){ capRemove(c.id,'اتشال السحب: مش هيتحسب مصروف'); return }
@@ -128,6 +131,7 @@ function capConfirm(e){
 /* --- "which account / what kind?" when the app is not sure --- */
 var caFor=null, caMode='';
 function openCapAsk(e,pl){
+  if(!QL_BANK_CAPTURE_ENABLED)return;
   caFor=e.id; const c=e.pair?e.o:e.c, isIn=!e.pair&&c.dir==='in', was=pl.was||'', hasAcc=!!S.accounts.length;
   caMode= pl.mode==='transfer'||e.pair||was==='transfer'? 'transfer' : isIn? (was==='debtback'||was==='refund'?was:'income')
     : (pl.mode==='cash'||was==='cash'||was==='cashx')? (hasAcc?'cash':'cashx') : 'expense';

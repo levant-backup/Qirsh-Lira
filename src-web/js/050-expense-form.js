@@ -148,7 +148,7 @@ function openSheet(id,pre){
   amtIn.focus({preventScroll:true}); if(x||(pre&&pre.amount)) amtIn.select();
 }
 /* the fee row: a captured InstaPay payment, or any new expense paid by InstaPay, when the fee setting is on */
-function ipFeeSync(){ $('#ipFeeRow').hidden=!(!editId&&!(capOpen&&capOpen.noFee)&&(ipfPre||selPay==='instapay'));$('#ipFeeAmountRow').hidden=$('#ipFeeRow').hidden||!$('#ipFeeChk').checked;ipFeePaint() }
+function ipFeeSync(){ if(!QL_BANK_CAPTURE_ENABLED){$('#ipFeeRow').hidden=true;$('#ipFeeAmountRow').hidden=true;$('#ipFeeChk').checked=false;return} $('#ipFeeRow').hidden=!(!editId&&!(capOpen&&capOpen.noFee)&&(ipfPre||selPay==='instapay'));$('#ipFeeAmountRow').hidden=$('#ipFeeRow').hidden||!$('#ipFeeChk').checked;ipFeePaint() }
 $('#ipFeeChk').onchange=ipFeeSync;
 function ipFeePaint(){ if($('#ipFeeRow').hidden) return; const v=readAmt(), c=$('#expenseCurrency').value||S.currency, f=v>0&&c==='EGP'&&!(capOpen&&capOpen.original&&capOpen.original.c!=='EGP')?ipFeeOf(v):0;if(!$('#ipFeeAmount').dataset.manual)$('#ipFeeAmount').value=String(f); $('#ipFeeTxt').innerHTML=`سجّل رسوم إنستاباي كمان${f?': '+fmt(f)+' '+curSym(c):''}<small>مصروف منفصل بفئة «رسوم بنكية»، على نفس الحساب وطريقة الدفع</small>` }
 amtIn.addEventListener('input',ipFeePaint);

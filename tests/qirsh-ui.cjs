@@ -34,3 +34,12 @@ assert.match(html,/ql-splash-art"><img src="img\/qirsh-emblem-approved\.png"/);
 assert.match(welcome,/img\/qirsh-emblem-approved\.png/);
 assert.match(read('app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml'),/@drawable\/qirsh_launcher_approved/);
 console.log('Approved source artwork integrity and integration checks passed');
+
+assert.match(stateSrc,/const QL_BANK_CAPTURE_ENABLED=false;/);
+assert.match(html,/data-set-go="capture" id="si-capture" hidden/);
+assert.match(read('src-web/js/082-settings-pages.js'),/if\(p==='capture'&&!QL_BANK_CAPTURE_ENABLED\)return false/);
+assert.match(read('src-web/js/160-receipts.js'),/function capPull\(\)\{\s*if\(!QL_BANK_CAPTURE_ENABLED\)return false/);
+assert.match(read('src-web/js/050-expense-form.js'),/function ipFeeSync\(\)\{ if\(!QL_BANK_CAPTURE_ENABLED\)/);
+assert.match(read('app/src/main/java/com/heshamtaha/maleem/PayCapture.kt'),/const val FEATURE_AVAILABLE = false/);
+const liveManifest=read('app/src/main/AndroidManifest.xml').replace(/<!--[\s\S]*?-->/g,'');assert.doesNotMatch(liveManifest,/android:name="\.PayListener"/);
+console.log('Deferred bank capture and InstaPay UI/native guards verified');

@@ -6,6 +6,7 @@ function pageTo(y){document.body.scrollTop=y;(document.scrollingElement||documen
 function pageTopSmooth(){[document.body,document.scrollingElement||document.documentElement].forEach(el=>{try{el.scrollTo({top:0,behavior:'smooth'})}catch(e){el.scrollTop=0}})}
 const SET_T_NAMES={}; document.querySelectorAll('#setGroups [data-set-go]').forEach(b=>{SET_T_NAMES[b.dataset.setGo]=b.querySelector('b').textContent});
 function setGo(p,quiet){
+  if(p==='capture'&&!QL_BANK_CAPTURE_ENABLED)return;
   if(p==='data'){openWipe();return} // one action, no page of its own: the row opens the confirm sheet
   if(p==='trash'){openTrash();return} // same: the row opens the trash sheet
   if(p==='update'){updManualCheck();return} // same: the row looks for an update right away
@@ -25,7 +26,7 @@ const SET_THEME={light:'فاتح',dark:'داكن',system:'تابع للنظام'
 function setSub(k,fn){try{const t=fn(); $('#ss-'+k).textContent=t}catch(e){}}
 function renderSetHome(){
   setSub('lang',()=>LANG_NAMES[LANG]);
-  $('#si-capture').hidden=!(AB&&AB.captureState); $('#si-widget').hidden=!AB;
+  $('#si-capture').hidden=!QL_BANK_CAPTURE_ENABLED||!(AB&&AB.captureState); $('#si-widget').hidden=!AB;
   setSub('members',()=>{const n=MB.list.length; return (ME.name||(S.profile&&S.profile.name)||'انت')+' · '+(n===1?'عضو واحد':n===2?'عضوين':n+' أعضاء')});
   setSub('security',()=>!hasPin()?'من غير قفل':(S.lockKind==='pass'?'كلمة سر':'رقم سري')+(S.bio&&AB?' وبصمة':''));
   setSub('appearance',()=>(SET_THEME[S.theme]||'تابع للنظام')+(S.style&&STYLES[S.style]?' · ستايل '+STYLES[S.style].name:'')+(lookId()!=='classic'?' · شكل '+LOOKS.find(x=>x.id===lookId()).name:''));
@@ -64,7 +65,7 @@ const SET_IDX=[
   ['trash','سلة المحذوفات','محذوفات استرجاع استرجع رجوع رجع مسح بالغلط حذف زباله سله',''],
   ['data','مسح كل المصاريف والالتزامات','حذف تصفير','']
 ].map(([p,t,k,el])=>({p,t,el,n:normAr(t+' '+TX(t)+' '+k+' '+(SET_T_NAMES[p]||'')+' '+TX(SET_T_NAMES[p]||''))}));
-function setVisiblePage(p){const r=$('#si-'+p); return !(r&&r.hidden)}
+function setVisiblePage(p){if(p==='capture'&&!QL_BANK_CAPTURE_ENABLED)return false;const r=$('#si-'+p); return !(r&&r.hidden)}
 function setSearch(){
   const q=normAr($('#setQ').value.trim()); $('#setQX').hidden=!q;
   $('#setRes').hidden=!q; $('#setGroups').hidden=!!q; $('#setHome .dev2').hidden=!!q; $('#supportCard').hidden=!!q; if(!q) return;

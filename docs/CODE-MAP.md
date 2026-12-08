@@ -7,7 +7,7 @@
 |---|---:|---|
 | `000-constants.js` | 147 | Default categories (CATS) and the CAT lookup, safe localStorage wrappers (lsGet / lsSet). |
 | `001-error-log.js` | 37 | Local error log: catches script errors, unhandled promises and console.error(Error) into a small cleaned list on the phone (errLog / errReport); outside the app data and the backups. |
-| `010-state-and-storage.js` | 541 | Storage and the state S: persistence, member keys, save(); the translation engine (trText / TX / trNode) and language; payment methods; the currency table and custom currencies. |
+| `010-state-and-storage.js` | 543 | Storage and the state S: persistence, member keys, save(); the translation engine (trText / TX / trNode) and language; payment methods; the currency table and custom currencies. |
 | `020-theme-and-toast.js` | 121 | Theme / palette / font, toast messages, the list row of an expense. |
 | `030-home.js` | 179 | Home (expenses) screen helpers: pay periods (periodOf, daysLeft), forecast and daily allowance, the eye toggle, closing a period, renderHome. |
 | `031-reports.js` | 121 | Reports screen, report periods and the category detail. |
@@ -20,7 +20,7 @@
 | `070-voice-entry.js` | 491 | Voice entry: spoken numbers, dates, category guess, debt / gam'eya / installment phrases. |
 | `080-settings-controls-and-alerts.js` | 281 | Settings controls, widgets and the Quick Settings tile, budget alerts, daily reminder time, low-balance alerts. |
 | `081-lock-and-members.js` | 241 | PIN / password / fingerprint lock and the local members list. |
-| `082-settings-pages.js` | 93 | Settings home list, one page per section, and the settings search. |
+| `082-settings-pages.js` | 94 | Settings home list, one page per section, and the settings search. |
 | `090-exports-and-cloud-backup.js` | 348 | Exports (Excel / PDF), file saving, the yearly report, backup file writing and restoring (applyBackup). |
 | `091-import-from-files.js` | 403 | Importing expenses from Excel / CSV / PDF, category guess and the review sheet. |
 | `092-categories.js` | 197 | Category management. |
@@ -36,9 +36,9 @@
 | `130-fixed-planned-goals-photo.js` | 187 | Recurring (fixed) expenses with their schedule rules, planned expenses, goals, profile photo. |
 | `140-native-sync-effects-welcome.js` | 149 | Syncing reminders / widget with Android, press pulse and vibration, welcome screen. |
 | `150-shared-space.js` | 634 | The shared space (Firebase Firestore): create / join / approve, sharing choices, shared records. |
-| `160-receipts.js` | 215 | Receipt photos (IndexedDB) and OCR. |
-| `170-bank-notification-capture.js` | 322 | Payments captured from bank notifications: matching, review, refunds, InstaPay fee. |
-| `180-monthly-summary-and-boot.js` | 171 | Notification-capture settings card, the monthly summary card and notification, and the start-up functions (bootRest / renderRest). |
+| `160-receipts.js` | 217 | Receipt photos (IndexedDB) and OCR. |
+| `170-bank-notification-capture.js` | 326 | Payments captured from bank notifications: matching, review, refunds, InstaPay fee. |
+| `180-monthly-summary-and-boot.js` | 174 | Notification-capture settings card, the monthly summary card and notification, and the start-up functions (bootRest / renderRest). |
 
 ## ما يُعرَّف في كل ملف (المستوى الأعلى)
 
@@ -55,7 +55,7 @@ Local error log: catches script errors, unhandled promises and console.error(Err
 ### 010-state-and-storage.js
 Storage and the state S: persistence, member keys, save(); the translation engine (trText / TX / trNode) and language; payment methods; the currency table and custom currencies.
 
-`storageWarnAt` `storageFull` `persist` `MKEY` `mbKey` `rcDbName` `fbAppName` `MB` `ME` `KEY` `mbSave` `mbSyncName` `fileTag` `S` `AB` `syncT` `save` `syncCats` `LANG_NAMES` `LANG` `I18D` `HAS_AR` `dayCount` `trText` `trKey` `TX` `userTextCache` `isUserText` `TR_ATTRS` `trNode` `langSel` `LANG_UI` `langPaint` `PAYS` `PAY` `payOf` `CURRENCIES` `QL_OTHER_CURRENCIES_ENABLED` `QL_ACTIVE_CURRENCIES` `qlCurrencyChoices` `CS` `CUR_BASE` `CUR_SKIP` `CUR_DN` `curNameAr` `curNameEn` `curAddCustom` `curMerge` `esc` `cleanE` `colr` `fmt` `money` `pad` `dayKey` `monKey` `LOC` `monthName` `monthOnly` `dayName` `timeStr` `daysIn` `nextMonth` `ofMonth` `sum` `byCat` `uid` `isId` `idOr` `numIn` `intIn` `str` `isDK` `isMK` `isPhoto` `MAXAMT` `r2` `cleanOwner` `cleanExpense` `cleanDebt` `cleanGam` `cleanIncome` `cleanGoal` `cleanFixed` `cleanPlan` `cleanIplan` `cleanRefund` `FXLOG_KEY` `cleanFixedLog` `cleanCat` `ACC_TYPES` `cleanAcc` `cleanTr` `cleanBMove` `budOf` `budgetExpenses` `budgetSpent` `freeIncomeBalance` `freeIncomeActive` `incomeFundLabel` `incomeChangeError` `changeIncome` `paintExpenseFund` `paintIncomeFund` `cleanInst` `cleanInflow` `GOLD_KS` `cleanGold` `cleanManRates` `cleanIpFee` `cleanGoldPx` `cleanInstPay` `cleanPay` `cleanCap` `cleanCapCur` `cleanProfile` `RT` `ratesLoad` `rateFor` `manRate` `usdRate` `ratesDone` `ratesRefresh` `TRASH_DAYS` `TRASH_CLEAN` `cleanTrash` `CLEAN`
+`storageWarnAt` `storageFull` `persist` `MKEY` `mbKey` `rcDbName` `fbAppName` `MB` `ME` `KEY` `mbSave` `mbSyncName` `fileTag` `S` `AB` `syncT` `save` `syncCats` `LANG_NAMES` `LANG` `I18D` `HAS_AR` `dayCount` `trText` `trKey` `TX` `userTextCache` `isUserText` `TR_ATTRS` `trNode` `langSel` `LANG_UI` `langPaint` `PAYS` `PAY` `payOf` `CURRENCIES` `QL_OTHER_CURRENCIES_ENABLED` `QL_BANK_CAPTURE_ENABLED` `QL_ACTIVE_CURRENCIES` `qlCurrencyChoices` `CS` `CUR_BASE` `CUR_SKIP` `CUR_DN` `curNameAr` `curNameEn` `curAddCustom` `curMerge` `esc` `cleanE` `colr` `fmt` `money` `pad` `dayKey` `monKey` `LOC` `monthName` `monthOnly` `dayName` `timeStr` `daysIn` `nextMonth` `ofMonth` `sum` `byCat` `uid` `isId` `idOr` `numIn` `intIn` `str` `isDK` `isMK` `isPhoto` `MAXAMT` `r2` `cleanOwner` `cleanExpense` `cleanDebt` `cleanGam` `cleanIncome` `cleanGoal` `cleanFixed` `cleanPlan` `cleanIplan` `cleanRefund` `FXLOG_KEY` `cleanFixedLog` `cleanCat` `ACC_TYPES` `cleanAcc` `cleanTr` `cleanBMove` `budOf` `budgetExpenses` `budgetSpent` `freeIncomeBalance` `freeIncomeActive` `incomeFundLabel` `incomeChangeError` `changeIncome` `paintExpenseFund` `paintIncomeFund` `cleanInst` `cleanInflow` `GOLD_KS` `cleanGold` `cleanManRates` `cleanIpFee` `cleanGoldPx` `cleanInstPay` `cleanPay` `cleanCap` `cleanCapCur` `cleanProfile` `RT` `ratesLoad` `rateFor` `manRate` `usdRate` `ratesDone` `ratesRefresh` `TRASH_DAYS` `TRASH_CLEAN` `cleanTrash` `CLEAN`
 
 ### 020-theme-and-toast.js
 Theme / palette / font, toast messages, the list row of an expense.

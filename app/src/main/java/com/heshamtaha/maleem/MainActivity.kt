@@ -194,6 +194,7 @@ class MainActivity : AppCompatActivity() {
         installSplashScreen().setKeepOnScreenCondition { !splashDone }
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
+        if (!PayCapture.FEATURE_AVAILABLE) PayCapture.setEnabled(this, false)
         // Faster start: hash the page for the CSP header while the WebView is being created, not when the page is requested
         Thread { csp }.start()
         // an update APK left in the cache after it was installed is useless: free the space
@@ -772,7 +773,7 @@ class MainActivity : AppCompatActivity() {
         /** {"on":bool,"access":bool,"sdk":int} */
         @JavascriptInterface
         fun captureState(): String {
-            if (!pageOk) return "{}"
+            if (!pageOk || !PayCapture.FEATURE_AVAILABLE) return "{}"
             return JSONObject()
                 .put("on", PayCapture.enabled(this@MainActivity))
                 .put("access", PayCapture.hasAccess(this@MainActivity))
@@ -796,7 +797,7 @@ class MainActivity : AppCompatActivity() {
         /** Opens Android's "notification access" screen (straight to Maleem's switch on Android 11+). */
         @JavascriptInterface
         fun captureOpenSettings() {
-            if (!pageOk) return
+            if (!pageOk || !PayCapture.FEATURE_AVAILABLE) return
             runOnUiThread {
                 val cn = PayCapture.component(this@MainActivity)
                 try {

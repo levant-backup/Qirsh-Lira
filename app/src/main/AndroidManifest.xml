@@ -88,6 +88,7 @@
 
         <!-- "تسجيل تلقائي من الإشعارات": off (disabled) until the user turns it on in the app's settings.
              It only reads payment notifications, keeps the matches on the phone, and the user confirms each one. -->
+        <!-- Deferred until Syrian banking integration; original service source retained.
         <service
             android:name=".PayListener"
             android:enabled="false"
@@ -98,6 +99,7 @@
                 <action android:name="android.service.notification.NotificationListenerService" />
             </intent-filter>
         </service>
+        -->
 
         <receiver android:name=".BootReceiver" android:exported="false">
             <intent-filter>
