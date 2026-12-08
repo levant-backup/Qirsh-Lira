@@ -1568,6 +1568,43 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .original-money{display:block;color:var(--muted);font-size:.72rem}
 #ipFeeAmountRow input{width:120px}
 @media(max-width:340px){.entry-controls{gap:6px}.entry-controls input,.entry-controls select{padding:5px}.sheet{padding-inline:12px}}
+
+/* Qirsh & Lira: opt-in / fresh-install identity; other accents and presets remain available. */
+:root[data-accent="qirsh"]:not([data-style]){
+  --bg:#EAE7DB;--surface:#FFF9EF;--surface-2:#E4DCCB;--ink:#24382F;--muted:#5A605B;
+  --gold:#AD9168;--line:rgba(52,86,75,.16);
+  --shadow:0 1px 2px rgba(52,86,75,.07),0 6px 18px rgba(52,86,75,.07);
+}
+:root[data-accent="qirsh"]:not([data-style])[data-theme="dark"]{
+  --bg:#172923;--surface:#22382F;--surface-2:#30473D;--ink:#F4F0E6;--muted:#BBC7BE;
+  --gold:#D6BA88;--line:rgba(234,231,219,.16);--shadow:0 1px 2px rgba(0,0,0,.32);
+}
+@media (prefers-color-scheme:dark){
+  :root[data-accent="qirsh"]:not([data-style]):not([data-theme="light"]){
+    --bg:#172923;--surface:#22382F;--surface-2:#30473D;--ink:#F4F0E6;--muted:#BBC7BE;
+    --gold:#D6BA88;--line:rgba(234,231,219,.16);--shadow:0 1px 2px rgba(0,0,0,.32);
+  }
+}
+:root[data-accent="qirsh"]:not([data-style]):not([data-look="flat"]) .hero,
+:root[data-accent="qirsh"]:not([data-style]):not([data-look="flat"]) .month-card{
+  background-image:repeating-linear-gradient(45deg,transparent 0 11px,rgba(234,231,219,.085) 11px 12px,transparent 12px 24px),
+    repeating-linear-gradient(-45deg,transparent 0 11px,rgba(234,231,219,.085) 11px 12px,transparent 12px 24px),
+    linear-gradient(135deg,var(--brand),var(--brand-2));
+  background-size:64px 64px,64px 64px,100% 100%;
+  background-position:left bottom,left bottom,center;
+  background-repeat:no-repeat;
+}
+:root[data-accent="qirsh"]:not([data-style]) .hero .bar>i{background:#D6BA88}
+:root[data-accent="qirsh"]:not([data-style]) .hero .bar.warn>i{background:#F4C55B}
+:root[data-accent="qirsh"]:not([data-style]) .hero .bar.bad>i{background:#FF8A73}
+/* Tablet foundation: widen the content and align fixed controls with it.
+   Keep the existing sheet, voice and modal widths until their individual review. */
+@media(min-width:760px){
+  .app,.nav-in{max-width:760px}
+  .view{padding-inline:24px}
+  .fab{left:max(18px,calc(50% - 380px + 18px))}
+  .mic-fab{left:max(25px,calc(50% - 380px + 25px))}
+}
 </style>
 </head>
 <body>
@@ -3668,6 +3705,7 @@ curMerge([]); // the currencies this person added, before anything is checked ag
 
 /* Theme */
 const ACCENTS=[
+  {id:'qirsh',name:'قرش وليرة', l:'#34564B', l2:'#234438', d:'#426957', d2:'#234438'},
   {id:'maleem',name:'مليم',    l:'#017D84', l2:'#00535F', d:'#0E8A86', d2:'#0A4A51'},
   {id:'green', name:'أخضر',   l:'#0E6B57', l2:'#0A5243', d:'#2FA586', d2:'#13574A'},
   {id:'blue',  name:'أزرق',   l:'#1D5FBF', l2:'#164A94', d:'#4C8DF0', d2:'#1B3F78'},
@@ -3679,7 +3717,7 @@ const ACCENTS=[
   {id:'ocean', name:'محيط',   l:'#0B5C86', l2:'#084664', d:'#4FB0E0', d2:'#0E4560'},
   {id:'gold',  name:'ذهبي',   l:'#9A7410', l2:'#7A5C0C', d:'#B38B1C', d2:'#6B5410'}
 ];
-if(!ACCENTS.some(a=>a.id===S.accent)) S.accent='maleem'; // colors removed in later versions fall back to green
+if(!ACCENTS.some(a=>a.id===S.accent)) S.accent='qirsh'; // unknown or unset accent uses the new product palette
 const STYLES={
   calm:    {name:'هادئ',        dark:false, ac:null,         pv:{bg:'#EEF6F6',sf:'#FFFFFF',ac:'#017D84'}},
   midnight:{name:'منتصف الليل', dark:true,  ac:'blue',       pv:{bg:'#000000',sf:'#1A1A1F',ac:'#4C8DF0'}},
@@ -3730,6 +3768,7 @@ function applyTheme(){
     document.querySelectorAll('#lookList [data-look]').forEach(b=>{const on=b.dataset.look===lk; b.setAttribute('aria-pressed',on); b.setAttribute('aria-checked',on)});
     {const d=$('#lookDesc'); if(d) d.textContent=(LOOKS.find(x=>x.id===lk)||{}).d||''}}
   const A=ACCENTS.find(a=>a.id===S.accent)||ACCENTS[0];
+  r.setAttribute('data-accent',A.id);
   r.style.setProperty('--ac-l',A.l); r.style.setProperty('--ac2-l',A.l2); r.style.setProperty('--ac-d',A.d); r.style.setProperty('--ac2-d',A.d2);
   document.querySelectorAll('#accentRow button').forEach(b=>{const on=b.dataset.accent===A.id; b.setAttribute('aria-pressed',on); b.textContent=on?'✓':''});
   const sid=styleId(), sd=STYLES[sid];

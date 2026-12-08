@@ -8,7 +8,7 @@
 | `000-constants.js` | 147 | Default categories (CATS) and the CAT lookup, safe localStorage wrappers (lsGet / lsSet). |
 | `001-error-log.js` | 37 | Local error log: catches script errors, unhandled promises and console.error(Error) into a small cleaned list on the phone (errLog / errReport); outside the app data and the backups. |
 | `010-state-and-storage.js` | 532 | Storage and the state S: persistence, member keys, save(); the translation engine (trText / TX / trNode) and language; payment methods; the currency table and custom currencies. |
-| `020-theme-and-toast.js` | 119 | Theme / palette / font, toast messages, the list row of an expense. |
+| `020-theme-and-toast.js` | 121 | Theme / palette / font, toast messages, the list row of an expense. |
 | `030-home.js` | 179 | Home (expenses) screen helpers: pay periods (periodOf, daysLeft), forecast and daily allowance, the eye toggle, closing a period, renderHome. |
 | `031-reports.js` | 121 | Reports screen, report periods and the category detail. |
 | `032-search.js` | 134 | Search over every movement and its filters. |
