@@ -31,10 +31,11 @@
 | `097-user-feedback.js` | 97 | Transaction currency and time controls, grouped categories, linked obligations, debt ledger editing and available balance. |
 | `100-debts-and-gameyas.js` | 548 | Loans & debts and savings circles: lists, sheets, ledger, date helpers (relDay, addMonths), reminders text. |
 | `110-profile-currency-income-payments.js` | 381 | Me / profile, app currency change and exchange rates, income list, payment methods. |
+| `111-syria-pilot.js` | 11 | — |
 | `120-google-drive-updates-reminder.js` | 320 | Google Drive backup and restore (driveCall, restore sheet), app updates (check / download), the developer message and the periodic support reminder (nudge). |
 | `130-fixed-planned-goals-photo.js` | 187 | Recurring (fixed) expenses with their schedule rules, planned expenses, goals, profile photo. |
 | `140-native-sync-effects-welcome.js` | 149 | Syncing reminders / widget with Android, press pulse and vibration, welcome screen. |
-| `150-shared-space.js` | 633 | The shared space (Firebase Firestore): create / join / approve, sharing choices, shared records. |
+| `150-shared-space.js` | 634 | The shared space (Firebase Firestore): create / join / approve, sharing choices, shared records. |
 | `160-receipts.js` | 215 | Receipt photos (IndexedDB) and OCR. |
 | `170-bank-notification-capture.js` | 322 | Payments captured from bank notifications: matching, review, refunds, InstaPay fee. |
 | `180-monthly-summary-and-boot.js` | 171 | Notification-capture settings card, the monthly summary card and notification, and the start-up functions (bootRest / renderRest). |
@@ -170,6 +171,11 @@ Loans & debts and savings circles: lists, sheets, ledger, date helpers (relDay, 
 Me / profile, app currency change and exchange rates, income list, payment methods.
 
 `streaks` `incomeTotal` `paintHomeAv` `renderMe` `applyCurrency` `fillCurSelects` `WORLD_CUR` `curPool` `curAddPaint` `openCurAdd` `curPickCustom` `CURX` `CUR_NAME` `CUR_SHARED_TYPES` `curHasMoney` `curSharedBlock` `curFmtRate` `curManualAsk` `curManK` `curManPaint` `curAsk` `curScaleAll` `curApply` `curRestore` `curFixPending` `formCfg` `GOAL_EMOJIS` `openForm` `openIncome` `deleteIncome` `renderPayReport` `payLabel` `PAY_EMOJIS` `renderPayList` `lpTimer` `lpClear` `openPayForm` `deletePay` `autoBkLabel` `autoBkBusy` `bkTo` `bkDue` `bkMake` `bkHasData` `maybeAutoBackup` `backupNow`
+
+### 111-syria-pilot.js
+
+
+`lsOldToNew`
 
 ### 120-google-drive-updates-reminder.js
 Google Drive backup and restore (driveCall, restore sheet), app updates (check / download), the developer message and the periodic support reminder (nudge).
