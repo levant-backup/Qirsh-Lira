@@ -2,6 +2,15 @@ name: Build APK
 
 on:
   workflow_dispatch:
+  push:
+    branches: [qirsh-lira-v0.2]
+    paths:
+      - 'app/**'
+      - 'src-web/**'
+      - 'tests/**'
+      - 'tools/**'
+      - 'docs/CODE-MAP.md'
+      - '.github/workflows/build-apk.yml'
 
 permissions:
   contents: read
@@ -21,6 +30,8 @@ jobs:
           node tools/build-www.cjs --check
           node tests/syria-pilot.cjs
           node tests/qirsh-ui.cjs
+          node tools/code-map.cjs --check
+          node tools/build-locales.cjs --check
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -46,9 +57,17 @@ jobs:
             echo 'Unexpected network or APK installation permission'
             exit 1
           fi
+          SIGNER="$(dirname "$AAPT")/apksigner"
+          test -x "$SIGNER"
+          mkdir -p "$RUNNER_TEMP/qirsh-test"
+          cp "$APK" "$RUNNER_TEMP/qirsh-test/Qirsh-Lira-0.2.0-test.apk"
+          "$SIGNER" verify --verbose --print-certs "$APK" | tee "$RUNNER_TEMP/qirsh-test/signature.txt"
+          cp "$RUNNER_TEMP/apk-permissions.txt" "$RUNNER_TEMP/qirsh-test/permissions.txt"
+          (cd "$RUNNER_TEMP/qirsh-test" && sha256sum Qirsh-Lira-0.2.0-test.apk > SHA256SUMS.txt)
+          echo "Internal test APK only. CI debug signing is not a permanent production key." >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with:
           name: Qirsh-Lira-Test-APK
-          path: app/build/outputs/apk/debug/*.apk
+          path: ${{ runner.temp }}/qirsh-test/
           if-no-files-found: error
           retention-days: 7
