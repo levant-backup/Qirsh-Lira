@@ -43,3 +43,11 @@ assert.match(read('src-web/js/050-expense-form.js'),/function ipFeeSync\(\)\{ if
 assert.match(read('app/src/main/java/com/heshamtaha/maleem/PayCapture.kt'),/const val FEATURE_AVAILABLE = false/);
 const liveManifest=read('app/src/main/AndroidManifest.xml').replace(/<!--[\s\S]*?-->/g,'');assert.doesNotMatch(liveManifest,/android:name="\.PayListener"/);
 console.log('Deferred bank capture and InstaPay UI/native guards verified');
+
+const paysBlock=stateSrc.slice(stateSrc.indexOf('const PAYS='),stateSrc.indexOf('qlPreparePays(S);'));
+const payCtx=vm.createContext({S:{pays:[]}});vm.runInContext(paysBlock+';globalThis.prepare=qlPreparePays;globalThis.payChoices=qlPayChoices;',payCtx);
+payCtx.prepare(payCtx.S);assert.deepEqual(Array.from(payCtx.payChoices().map(x=>x.id)),['cash','card','shamcash','syriatelcash','wallet']);
+payCtx.S.pays=[{id:'cash',name:'كاش'},{id:'instapay',name:'إنستاباي'},{id:'custom',name:'Custom'}];payCtx.S.qlPayDefaults=0;payCtx.prepare(payCtx.S);
+assert.ok(payCtx.S.pays.some(x=>x.id==='instapay'));assert.ok(!payCtx.payChoices().some(x=>x.id==='instapay'));assert.ok(payCtx.payChoices('instapay').some(x=>x.id==='instapay'));assert.ok(payCtx.S.pays.some(x=>x.id==='custom'));payCtx.S.pays=payCtx.S.pays.filter(x=>x.id!=='shamcash');payCtx.prepare(payCtx.S);assert.ok(!payCtx.S.pays.some(x=>x.id==='shamcash'));
+assert.match(html,/dv-name" dir="ltr" data-notr>Levant Studio/);assert.match(html,/ادعم قرش وليرة/);assert.match(html,/sup-shamcash" hidden/);assert.doesNotMatch(html,/01001649278|heshamtaha02@instapay|facebook\.com\/HeshamTahaOfficial|youtube\.com\/@heshamtaha1/);
+console.log('Syrian payment defaults, legacy preservation, studio identity and support checks passed');

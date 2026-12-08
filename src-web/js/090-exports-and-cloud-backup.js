@@ -224,7 +224,7 @@ $('#expCancel').onclick=closeSheets;
 /* Cloud backup */
 let db=null, myId=null;
 async function backupDoc(){return db.collection('data/users/'+myId).doc(ME.id==='m1'?'backup':'backup-'+ME.id)}
-const backupData=()=>({space:spCleanMembership(S.space),spaceRecovery:spRecoverySnapshot(),expenses:S.expenses,budget:S.budget,budgetMode:S.budgetMode,payday:S.payday,cats:S.cats,debts:S.debts,gams:S.gams,profile:S.profile,since:S.since,incomes:S.incomes,goals:S.goals,saveTarget:S.saveTarget,currency:S.currency,fixed:S.fixed,fixedLog:S.fixedLog,plans:S.plans,iplans:S.iplans,refunds:S.refunds,capCurBy:S.capCurBy,closedP:S.closedP,pays:S.pays,lastPay:S.lastPay,accounts:S.accounts,transfers:S.transfers,bMoves:S.bMoves,insts:S.insts,instPays:S.instPays,inflows:S.inflows,gold:S.gold,goldPx:S.goldPx,manRates:S.manRates,payType:S.payType,payAnchor:S.payAnchor,prefs:{lang:S.lang||LANG,moneyView:S.moneyView,theme:S.theme,accent:S.accent,style:S.style,look:S.look,font:S.font,fontW:S.fontW,curs:S.curs,press:S.press,trans:S.trans,haptic:S.haptic,fabPin:S.fabPin,blockScreenshots:S.blockScreenshots,catGrouping:S.catGrouping,fixedLinks:S.fixedLinks,alert80:S.alert80,alertPct:S.alertPct,remind:S.remind,remindAt:S.remindAt,dueRemind:S.dueRemind,autoBkDays:S.autoBkDays,sumOn:S.sumOn,homeHide:S.homeHide,ipFee:S.ipFee}});
+const backupData=()=>({space:spCleanMembership(S.space),spaceRecovery:spRecoverySnapshot(),expenses:S.expenses,budget:S.budget,budgetMode:S.budgetMode,payday:S.payday,cats:S.cats,debts:S.debts,gams:S.gams,profile:S.profile,since:S.since,incomes:S.incomes,goals:S.goals,saveTarget:S.saveTarget,currency:S.currency,fixed:S.fixed,fixedLog:S.fixedLog,plans:S.plans,iplans:S.iplans,refunds:S.refunds,capCurBy:S.capCurBy,closedP:S.closedP,pays:S.pays,lastPay:S.lastPay,qlPayDefaults:S.qlPayDefaults,accounts:S.accounts,transfers:S.transfers,bMoves:S.bMoves,insts:S.insts,instPays:S.instPays,inflows:S.inflows,gold:S.gold,goldPx:S.goldPx,manRates:S.manRates,payType:S.payType,payAnchor:S.payAnchor,prefs:{lang:S.lang||LANG,moneyView:S.moneyView,theme:S.theme,accent:S.accent,style:S.style,look:S.look,font:S.font,fontW:S.fontW,curs:S.curs,press:S.press,trans:S.trans,haptic:S.haptic,fabPin:S.fabPin,blockScreenshots:S.blockScreenshots,catGrouping:S.catGrouping,fixedLinks:S.fixedLinks,alert80:S.alert80,alertPct:S.alertPct,remind:S.remind,remindAt:S.remindAt,dueRemind:S.dueRemind,autoBkDays:S.autoBkDays,sumOn:S.sumOn,homeHide:S.homeHide,ipFee:S.ipFee}});
 let restoreReloadT;
 function applyBackup(p,at,onUndo){
   clearTimeout(restoreReloadT);
@@ -254,7 +254,7 @@ function applyBackup(p,at,onUndo){
   if(p.profile&&typeof p.profile==='object') S.profile=cleanProfile(p.profile);
   if(MB.list.length>1&&ME.name) S.profile.name=ME.name; // a backup restored into a member keeps that member's name
   if(p.fixedLog&&typeof p.fixedLog==='object') S.fixedLog=cleanFixedLog(p.fixedLog);
-  {const ps=Array.isArray(p.pays)?p.pays.map(cleanPay).filter(Boolean):[]; if(ps.length){S.pays=ps; if(!S.pays.some(x=>x.id==='cash')) S.pays.unshift({...PAYS[0]})}}
+  {const ps=Array.isArray(p.pays)?p.pays.map(cleanPay).filter(Boolean):[]; if(ps.length){S.pays=ps; S.qlPayDefaults=p.qlPayDefaults===1?1:0; qlPreparePays(S)}}
   if(isId(p.lastPay)) S.lastPay=p.lastPay;
   syncPays();
   if(p.prefs&&typeof p.prefs==='object'){const f=p.prefs;

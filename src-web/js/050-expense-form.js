@@ -113,7 +113,7 @@ $('#payPill').addEventListener('mousedown',e=>e.preventDefault());
 $('#payPill').onclick=e=>{e.stopPropagation(); const m=$('#payMenu');
   if(m.classList.contains('open')){closePayMenu();return}
   closeDateMenu();
-  m.innerHTML=S.pays.map(x=>`<button type="button" role="menuitemradio" aria-checked="${x.id===selPay}" data-pay="${esc(x.id)}"><span class="pe">${esc(x.e)}</span>${esc(x.name)}</button>`).join('');
+  m.innerHTML=qlPayChoices(editId?selPay:null).map(x=>`<button type="button" role="menuitemradio" aria-checked="${x.id===selPay}" data-pay="${esc(x.id)}"><span class="pe">${esc(x.e)}</span>${esc(x.name)}</button>`).join('');
   m.classList.add('open'); m.classList.remove('up'); $('#payPill').setAttribute('aria-expanded','true');
   const r=$('#payPill').getBoundingClientRect(); m.style.left=Math.max(8,r.left)+'px'; m.style.top=(r.bottom+6)+'px'};
 $('#payMenu').addEventListener('mousedown',e=>e.preventDefault());
@@ -133,7 +133,7 @@ function openSheet(id,pre){
   const orig=entryOriginal(x);entryCurrencyOptions($('#expenseCurrency'),orig?orig.c:pre&&pre.cur||S.currency);if(orig)amtIn.value=String(orig.a);
   ipfPre=!!(!target&&pre&&pre.ipf); $('#ipFeeChk').checked=!!((S.ipFee.on&&!(capOpen&&capOpen.original&&capOpen.original.c!=='EGP'))||ipfPre);$('#ipFeeAmount').dataset.manual='';
   $('#fxSkip').hidden=!(fxPending||plPending); $('#fxSkip').textContent= plPending? 'مش هسجله، شيله من المصروفات الجاية' : TX('تخطي الاستحقاق ده'); setCalc(false); showCalc(); renderNoteSug();
-  selPay= x? payOf(x) : pre&&PAY[pre.pay]? pre.pay : (PAY[S.lastPay]?S.lastPay:'cash'); paintPay(); closePayMenu(); ipFeeSync();
+  selPay= x? payOf(x) : pre&&PAY[pre.pay]? pre.pay : (PAY[S.lastPay]&&S.lastPay!=='instapay'?S.lastPay:'cash'); paintPay(); closePayMenu(); ipFeeSync();
   selAcc= x? (x.acc||'') : pre&&typeof pre.acc==='string'? (ACC(pre.acc)?pre.acc:'') : (ACC(S.lastAcc)?S.lastAcc:''); paintAccRow();
   $('#expenseTime').value=expenseClock(x?x.ts:capOpen&&capOpen.ts?capOpen.ts:Date.now());
   selDay= x? dayKey(x.ts) : pre&&isDK(pre.day)&&pre.day<=todayKey()? pre.day : todayKey(); paintDate();

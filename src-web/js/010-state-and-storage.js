@@ -179,10 +179,22 @@ if(!['drive','both'].includes(S.autoBkTo)) S.autoBkTo='both';
 if(!Number.isInteger(S.driveFails)||S.driveFails<0) S.driveFails=0;
 if(typeof S.sumOn!=='boolean') S.sumOn=true; // monthly summary (card + notification) // automatic local backup every N days (0 = off)
 delete S.backupRemind; delete S.backupSnooze;
-const PAYS=[{id:'cash',name:'كاش',e:'💵'},{id:'card',name:'فيزا',e:'💳'},{id:'instapay',name:'إنستاباي',e:'📲'},{id:'wallet',name:'محفظة موبايل',e:'👛'}];
-if(!Array.isArray(S.pays)||!S.pays.length) S.pays=PAYS.map(x=>({...x}));
-if(!S.pays.some(x=>x.id==='cash')) S.pays.unshift({...PAYS[0]});
-let PAY={}; const syncPays=()=>{PAY=Object.fromEntries(S.pays.map(x=>[x.id,x])); if(!PAY[S.lastPay]) S.lastPay='cash'}; syncPays();
+const PAYS=[{id:'cash',name:'كاش',e:'💵'},{id:'card',name:'فيزا',e:'💳'},{id:'shamcash',name:'شام كاش',e:'📲'},{id:'syriatelcash',name:'سيريتل كاش',e:'📱'},{id:'wallet',name:'محفظة موبايل',e:'👛'}];
+// Do not rename the legacy InstaPay ID: historical transactions must retain their true payment method.
+function qlPreparePays(state){
+  if(!Array.isArray(state.pays)||!state.pays.length)state.pays=PAYS.map(x=>({...x}));
+  if(!state.pays.some(x=>x.id==='cash'))state.pays.unshift({...PAYS[0]});
+  if(state.qlPayDefaults!==1){
+    for(const id of ['shamcash','syriatelcash']){
+      const def=PAYS.find(x=>x.id===id);
+      if(!state.pays.some(x=>x.id===id))state.pays.push({...def});
+    }
+    state.qlPayDefaults=1;
+  }
+}
+function qlPayChoices(legacy){return S.pays.filter(x=>x.id!=='instapay'||legacy==='instapay')}
+qlPreparePays(S);
+let PAY={}; const syncPays=()=>{PAY=Object.fromEntries(S.pays.map(x=>[x.id,x])); if(!PAY[S.lastPay]||S.lastPay==='instapay') S.lastPay='cash'}; syncPays();
 const payOf=x=>PAY[x.pay]?x.pay:'cash';
 if(!S.fixedLog||typeof S.fixedLog!=='object') S.fixedLog={};
 if(!S.currency) S.currency='SYP';

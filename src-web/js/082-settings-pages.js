@@ -32,7 +32,7 @@ function renderSetHome(){
   setSub('appearance',()=>(SET_THEME[S.theme]||'تابع للنظام')+(S.style&&STYLES[S.style]?' · ستايل '+STYLES[S.style].name:'')+(lookId()!=='classic'?' · شكل '+LOOKS.find(x=>x.id===lookId()).name:''));
   setSub('cats',()=>S.cats.length+' فئة');
   setSub('trash',()=>{trashSweep(); const n=trashAll().length; return n===0?'فاضية':n===1?'عنصر واحد':n===2?'عنصرين':n<=10?n+' عناصر':n+' عنصر'});
-  setSub('pays',()=>{const n=S.pays.length; return n===1?'طريقة واحدة':n===2?'طريقتين':n<=10?n+' طرق':n+' طريقة'});
+  setSub('pays',()=>{const n=qlPayChoices().length; return n===1?'طريقة واحدة':n===2?'طريقتين':n<=10?n+' طرق':n+' طريقة'});
   setSub('alerts',()=>S.remind?'التذكير اليومي '+fmtRemAt(S.remindAt):'التذكير اليومي مقفول');
   setSub('capture',()=>capState().on?'شغال':'مقفول');
   setSub('widget',()=>S.wgHide?'المبالغ مخفية في الويدجت':'ويدجت للشاشة الرئيسية وبلاطة الصوت');
@@ -54,7 +54,7 @@ const SET_IDX=[
   ['security','قفل بكلمة سر','رقم سري باسورد كلمة مرور pin','pinToggle'],['security','تغيير كلمة السر','رقم سري باسورد','lockChangeRow'],['security','قفل بالبصمة','بصمه fingerprint','bioToggle'],
   ['appearance','فاتح وداكن','ثيم الوضع الليلي dark light','themeSeg'],['appearance','ستايل التطبيق','ثيمات شكل تصميم','styleGrid'],['appearance','لون التطبيق','الوان','accentRow'],['appearance','الخط','خطوط خط عريض غامق سمك bold كايرو تجوال المراعي الاسكندريه ريدكس','fontCard'],['appearance','شكل الواجهة','تصميم مسطح مضغوط مريح ناعم كلاسيك خط كبير صغير','lookCard'],['appearance','نبضة الأزرار','حركه ضغطه زرار موجه توهج نابضه هاديه','pressList'],['appearance','حركة التنقل','انتقال انزلاق تكبير تلاشي انيميشن حركه الشاشات','transList'],['appearance','اهتزاز خفيف','هزاز اهتزاز vibration','hapticRow'],
   ['cats','الفئات','فئه تصنيف ترتيب','catList'],['cats','إضافة فئة جديدة','فئه','addCat'],['cats','حد شهري للفئة','ميزانيه فئه حد اقصي','catList'],
-  ['pays','طرق الدفع','كاش فيزا محفظه انستاباي الافتراضيه','payList'],['pays','إضافة طريقة دفع','','addPay'],
+  ['pays','طرق الدفع','كاش فيزا محفظه شام كاش سيريتل كاش الافتراضيه','payList'],['pays','إضافة طريقة دفع','','addPay'],
   ['alerts','تنبيه قرب نهاية الميزانية','80% ميزانيه','row80'],['alerts','نسبة التنبيه','ميزانيه','rowPct'],['alerts','التذكير اليومي','تذكير','remindToggle'],['alerts','وقت التذكير','ساعه','remindTimeRow'],
   ['alerts','تذكير بالمواعيد','سلف جمعيات مصاريف ثابته','dueToggle'],['alerts','الملخص الشهري','ملخص','sumToggle'],['feedback','اقتراحات وملاحظات','اقتراح مشكلة شكوى ابلاغ رأي فكرة تواصل المطور','fbText'],['feedback','سجل الأخطاء','اخطاء خطأ عطل مشكلة تقرير تعليق سجل log crash','errCard'],['alerts','التذكير في الميعاد بالظبط','منبهات بطاريه','exactRow'],
   ['capture','التسجيل من إشعارات البنك','رسايل بنك محفظه انستاباي لقط تلقائي','capToggle'],['capture','تطبيقات بتتجاهلها','','capBlockedWrap'],['capture','رسوم إنستاباي','رسوم انستاباي تحويل عموله','ipFeeToggle'],
