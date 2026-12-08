@@ -12,7 +12,7 @@
 | `030-home.js` | 179 | Home (expenses) screen helpers: pay periods (periodOf, daysLeft), forecast and daily allowance, the eye toggle, closing a period, renderHome. |
 | `031-reports.js` | 121 | Reports screen, report periods and the category detail. |
 | `032-search.js` | 134 | Search over every movement and its filters. |
-| `040-navigation-and-sheets.js` | 186 | Settings render, renderAll, tab navigation (go), the amount box with its calculator, category grid, note suggestions. |
+| `040-navigation-and-sheets.js` | 201 | Settings render, renderAll, tab navigation (go), the amount box with its calculator, category grid, note suggestions. |
 | `050-expense-form.js` | 294 | Expense form (date menu, time wheels, funding and payment menus, openSheet / closeSheets) and account helpers (ACC, accBal, moneyTotals, exchange-rate lookups). |
 | `060-accounts-and-money-card.js` | 382 | Accounts: list, sheet, reconciliation, transfers, cash withdrawals, the "my money" card, moving money to the budget. |
 | `061-planned-and-installments.js` | 119 | Installments: add / edit / delete, one installment and paying it (plus PT_TXT and the income-in helper). |

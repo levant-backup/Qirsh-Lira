@@ -83,3 +83,20 @@ html.splash-go .ql-splash-art,html.splash-go .ql-splash-art .ql-coin,html.splash
 .ql-setup-logo{width:110px;margin:0 auto 12px}.ql-setup-logo img{display:block;width:100%}
 @media(min-width:760px){.welcome .wl-in{max-width:440px}}
 @media(prefers-reduced-motion:reduce){.ql-splash-art,.ql-splash-name,.ql-splash-art .ql-coin{animation:none;opacity:1;transform:none}}
+
+/* Qirsh dashboard: reuse original destinations, entry sheets and their validation. */
+.ql-quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0 8px}
+.ql-quick button{border:1px solid var(--line);border-radius:var(--r-card,14px);background:var(--surface);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:68px;padding:8px 3px;font-size:.78rem;font-weight:600;overflow-wrap:anywhere;box-shadow:var(--shadow)}
+.ql-quick button svg{width:23px;height:23px;color:var(--brand);flex:none}
+:root[data-accent="qirsh"]:not([data-style]) .ql-quick button svg{color:#806139}
+:root[data-accent="qirsh"]:not([data-style])[data-theme="dark"] .ql-quick button svg{color:#D6BA88}
+@media(prefers-color-scheme:dark){:root[data-accent="qirsh"]:not([data-style]):not([data-theme="light"]) .ql-quick button svg{color:#D6BA88}}
+:root[data-accent="qirsh"]:not([data-style]):not([data-look]) .acc-row{border:1px solid var(--line);background:var(--surface-2);border-radius:16px}
+:root[data-accent="qirsh"]:not([data-style]):not([data-look]) .xp{border-radius:15px}
+:root[data-accent="qirsh"]:not([data-style]):not([data-look]) .card{border:1px solid var(--line)}
+:root[data-accent="qirsh"]:not([data-style]):not([data-look]) .sheet .field{border:1px solid var(--line)}
+:root[data-accent="qirsh"]:not([data-style]):not([data-look]) .available-balance{border:1px solid var(--line);box-shadow:var(--shadow)}
+.available-balance b{min-width:0;overflow-wrap:anywhere;text-align:end;font-variant-numeric:tabular-nums}
+#v-expenses.amt-hidden #availableValue{filter:blur(9px);user-select:none;pointer-events:none}
+@media(max-width:340px){.ql-quick{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:760px){.ql-quick{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.ql-quick button{min-height:78px}}
