@@ -8,7 +8,7 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.levantstudio.maleemsy"
+        applicationId = "com.levantstudio.qirshlira"
         minSdk = 26
         targetSdk = 36
         // GitHub Actions رقم كل بناء بيزيد لوحده، والمتجر محتاج رقم أكبر في كل تحديث
