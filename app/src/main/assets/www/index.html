@@ -6,7 +6,7 @@
 <title>قرش وليرة</title>
 <script>/* hide the page until the app script has decided what to show (lock / welcome); 3s safety net.
    Cold start: the opening animation, once per app session (not after switching member), never with reduced motion. */(function(){var r=document.documentElement;r.classList.add('booting');setTimeout(function(){r.classList.remove('booting')},3000);try{var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(!rm&&!sessionStorage.getItem('maleem.splashed')){sessionStorage.setItem('maleem.splashed','1');r.classList.add('splash-on');setTimeout(function(){r.classList.remove('splash-on')},8000)}}catch(e){}})()</script>
-<link rel="icon" href="img/qirsh-emblem.svg" type="image/svg+xml">
+<link rel="icon" href="img/qirsh-icon-approved.png" type="image/png">
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 html.booting body{visibility:hidden}
@@ -1693,24 +1693,17 @@ html.splash-go .ql-splash-art,html.splash-go .ql-splash-art .ql-coin,html.splash
 }
 @media(max-width:359px){.ql-quick{gap:6px}.ql-quick button{min-height:64px}.sheet-actions.has-del{grid-template-columns:1fr 1fr}.sheet-actions.has-del>.sheet-del{grid-column:1/-1}.field{min-width:0}.pay-row{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){.pbar>i,.md.cur:not(.paid){animation:none;transition:none}}
+
+/* Approved raster artwork: preserve the original crop and proportions.
+   Coin motion is pending separate frame-level review; do not show the substitute drawing. */
+.ql-splash-art{aspect-ratio:480/528;width:min(66vw,40vh,330px)}
+.ql-splash-art img{display:block;width:100%;height:100%;object-fit:contain}
+.ql-intro-visual:has(img){background:none;border-radius:0}
+.ql-setup-logo img{height:auto;object-fit:contain}
 </style>
 </head>
 <body>
-<div id="splash" aria-hidden="true" data-notr><div class="ql-splash-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true">
-<g stroke-linejoin="round" stroke-linecap="round">
-<path d="M111 390V238C111 155 180 104 256 49C332 104 401 155 401 238V390" fill="#EAE7DB" stroke="#34564B" stroke-width="8"/>
-<path d="M143 380V239C143 176 199 126 256 84C313 126 369 176 369 239V380" fill="#34564B" stroke="#AD9168" stroke-width="7"/>
-<g fill="none" stroke="#AD9168" stroke-width="4"><path d="M256 98l15 33 34-13-10 34 31 16-33 10 5 35-27-22-15 32-15-32-27 22 5-35-33-10 31-16-10-34 34 13z"/><path d="M143 240l29-21 25 12 10-28m162 37-29-21-25 12-10-28"/></g>
-<g stroke="#34564B" stroke-width="5"><path d="M117 222l28 6m-15-52 27 15m-4-48 24 20m1-45 21 24m14-49 17 26m26-70v35m43 9-17 26m48-1-21 24m46 1-24 20m47 13-27 15m41 31-28 6"/></g>
-<g class="ql-coin"><ellipse cx="267" cy="215" rx="25" ry="34" transform="rotate(32 267 215)" fill="#E2B96E" stroke="#AD9168" stroke-width="5"/></g>
-<path d="M200 292Q183 312 183 337Q183 386 254 386Q325 386 325 337Q325 312 308 292Z" fill="#34564B" stroke="#AD9168" stroke-width="6"/>
-<ellipse cx="254" cy="285" rx="63" ry="17" fill="#E2B96E" stroke="#AD9168" stroke-width="5"/><rect x="230" y="280" width="48" height="8" rx="4" fill="#34564B"/>
-<path d="M190 317Q254 331 318 317" fill="none" stroke="#AD9168" stroke-width="5"/>
-<g fill="none" stroke="#EAE7DB" stroke-width="4"><path d="M254 334l10 11 14 2-10 11-2 14-12-8-12 8-2-14-10-11 14-2z"/><path d="M218 340l7 10-7 10-7-10zM290 340l7 10-7 10-7-10z"/></g>
-<g fill="#E2B96E" stroke="#AD9168" stroke-width="3"><path d="M318 340v37c0 11 44 11 44 0v-37z"/><ellipse cx="340" cy="340" rx="22" ry="8"/><path d="M318 352c0 10 44 10 44 0m-44 12c0 10 44 10 44 0" fill="none"/><path d="M291 366v24c0 9 37 9 37 0v-24z"/><ellipse cx="309.5" cy="366" rx="18.5" ry="7"/></g>
-<path d="M94 411Q167 367 242 400T420 391Q343 439 253 421T94 411Z" fill="#EAE7DB" stroke="#34564B" stroke-width="4"/>
-<path d="M94 411Q167 381 242 411T361 428Q295 452 225 426T94 411Z" fill="#AD9168"/>
-</g></svg></div><div class="ql-splash-name">قرش وليرة<span lang="en" dir="ltr">QIRSH &amp; LIRA</span><small>لأن كل قرش إلو قيمة.</small></div></div>
+<div id="splash" aria-hidden="true" data-notr><div class="ql-splash-art"><img src="img/qirsh-emblem-approved.png" alt=""></div><div class="ql-splash-name">قرش وليرة<span lang="en" dir="ltr">QIRSH &amp; LIRA</span><small>لأن كل قرش إلو قيمة.</small></div></div>
 <div class="app">
 
   <!-- المصروفات -->
@@ -2809,7 +2802,7 @@ html.splash-go .ql-splash-art,html.splash-go .ql-splash-art .ql-coin,html.splash
 </div>
 
 <div class="upd-lock" id="updLock" hidden role="dialog" aria-modal="true" aria-labelledby="updLockTitle">
-  <div class="logo"><img src="img/qirsh-emblem.svg" alt=""></div>
+  <div class="logo"><img src="img/qirsh-emblem-approved.png" alt=""></div>
   <h2 id="updLockTitle">لازم تحدّث مليم</h2>
   <p id="updLockSub">النسخة اللي عندك محتاجة تتحدّث عشان تكمّل استخدام التطبيق.</p>
   <div class="upd-notes" id="updLockNotes"></div>
@@ -3015,7 +3008,7 @@ html.splash-go .ql-splash-art,html.splash-go .ql-splash-art .ql-coin,html.splash
       <button class="linkbtn wl-link" id="qlIntroRestore" type="button">استعادة نسخة احتياطية</button>
     </div>
     <div id="wlS1">
-      <div class="ql-setup-logo" aria-hidden="true"><img src="img/qirsh-emblem.svg" alt=""></div>
+      <div class="ql-setup-logo" aria-hidden="true"><img src="img/qirsh-emblem-approved.png" alt=""></div>
       <h1 id="wlTitle" data-notr>إعداد قرش وليرة</h1>
       <p class="wl-sub">سجّل مصاريفك بسهولة وتابع ميزانيتك. بياناتك بتفضل على موبايلك.</p>
       <label class="wl-lab" for="wlName">اسمك (اختياري)</label>
@@ -3044,7 +3037,7 @@ html.splash-go .ql-splash-art,html.splash-go .ql-splash-art .ql-coin,html.splash
 </div>
 
 <div class="lock" id="lock">
-  <div class="logo"><img src="img/qirsh-emblem.svg" alt=""></div>
+  <div class="logo"><img src="img/qirsh-emblem-approved.png" alt=""></div>
   <h2 id="lockName">قرش وليرة</h2>
   <p id="lockMsg" aria-live="polite">اكتب الرقم السري</p>
   <div class="dots" id="lockDots"><i></i><i></i><i></i><i></i></div>
@@ -3059,7 +3052,7 @@ html.splash-go .ql-splash-art,html.splash-go .ql-splash-art .ql-coin,html.splash
 
 <!-- Member picker (more than one member on this phone) -->
 <div class="lock mb-pick" id="mbPick" role="dialog" aria-modal="true" aria-labelledby="mbPickTitle">
-  <div class="logo"><img src="img/qirsh-emblem.svg" alt=""></div>
+  <div class="logo"><img src="img/qirsh-emblem-approved.png" alt=""></div>
   <h2 id="mbPickTitle">مين بيستخدم مليم؟</h2>
   <p>اختار اسمك</p>
   <div class="mb-pick-list" id="mbPickList"></div>
@@ -9736,7 +9729,7 @@ function qlIntroGo(i){
   $('#qlIntro').hidden=false;$('#wlS1').hidden=true;$('#wlS2').hidden=true;$('.wl-dots').hidden=true;
   $('#welcome').setAttribute('aria-labelledby','qlIntroTitle');
   $('#qlIntroTitle').textContent=pages[qlIntroIndex][0];$('#qlIntroCopy').textContent=pages[qlIntroIndex][1];
-  $('#qlIntroVisual').innerHTML=qlIntroIndex===0?'<img src="img/qirsh-emblem.svg" alt="">':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">'+icons[qlIntroIndex]+'</svg>';
+  $('#qlIntroVisual').innerHTML=qlIntroIndex===0?'<img src="img/qirsh-emblem-approved.png" alt="">':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">'+icons[qlIntroIndex]+'</svg>';
   $('#qlIntroNext').textContent=qlIntroIndex===3?(en?'Get started':'ابدأ الآن'):(en?'Next':'التالي');
   $('#qlIntroSkip').textContent=en?'Skip introduction':'تخطي التعريف';
   $('#qlIntroBack').textContent=en?'Back':'رجوع';$('#qlIntroBack').hidden=qlIntroIndex===0;

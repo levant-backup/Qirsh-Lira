@@ -23,3 +23,14 @@ assert.deepEqual(Array.from(ctx.choices('EGP').map(c=>c.id)),['SYP','USD','EUR',
 assert.ok(ctx.catalog.some(c=>c.id==='TRY'));assert.ok(ctx.catalog.some(c=>c.id==='EGP'));
 assert.match(read('src-web/js/110-profile-currency-income-payments.js'),/if\(!QL_OTHER_CURRENCIES_ENABLED\)return \[\]/);
 console.log('Three active currencies and historical currency preservation checks passed');
+
+const crypto=require('node:crypto');
+for(const [p,hash] of [
+ ['app/src/main/res/drawable-nodpi/qirsh_launcher_approved.png','1614ef83b539745e4faf23807ac159691444c3c54a1433759b3b1ce19554e55f'],
+ ['app/src/main/assets/www/img/qirsh-emblem-approved.png','13c5eb391af6ecab5de452698298571f69d83b3e6c6e8da4bca9870fae2904f2'],
+ ['app/src/main/assets/www/img/qirsh-icon-approved.png','1b2ceecb5e44bf382042defc35a8149d94220b050981cffd947db71b4a669eca']
+])assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(root,p))).digest('hex'),hash,p);
+assert.match(html,/ql-splash-art"><img src="img\/qirsh-emblem-approved\.png"/);
+assert.match(welcome,/img\/qirsh-emblem-approved\.png/);
+assert.match(read('app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml'),/@drawable\/qirsh_launcher_approved/);
+console.log('Approved source artwork integrity and integration checks passed');

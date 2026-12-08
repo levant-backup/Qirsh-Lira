@@ -102,7 +102,7 @@ function qlIntroGo(i){
   $('#qlIntro').hidden=false;$('#wlS1').hidden=true;$('#wlS2').hidden=true;$('.wl-dots').hidden=true;
   $('#welcome').setAttribute('aria-labelledby','qlIntroTitle');
   $('#qlIntroTitle').textContent=pages[qlIntroIndex][0];$('#qlIntroCopy').textContent=pages[qlIntroIndex][1];
-  $('#qlIntroVisual').innerHTML=qlIntroIndex===0?'<img src="img/qirsh-emblem.svg" alt="">':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">'+icons[qlIntroIndex]+'</svg>';
+  $('#qlIntroVisual').innerHTML=qlIntroIndex===0?'<img src="img/qirsh-emblem-approved.png" alt="">':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">'+icons[qlIntroIndex]+'</svg>';
   $('#qlIntroNext').textContent=qlIntroIndex===3?(en?'Get started':'ابدأ الآن'):(en?'Next':'التالي');
   $('#qlIntroSkip').textContent=en?'Skip introduction':'تخطي التعريف';
   $('#qlIntroBack').textContent=en?'Back':'رجوع';$('#qlIntroBack').hidden=qlIntroIndex===0;
